@@ -181,7 +181,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 <div class="wrap">
   <div class="snap-block reveal"><h2>O problema</h2>
   <div class="grid">
-    <div class="card"><h3>Comissão no cliente fiel</h3><p>Quem já conhece sua loja volta pelo marketplace — e cada pedido paga taxa para te achar de novo.</p></div>
+    <div class="card"><h3>O custo que não aparece na vitrine</h3><p>Marketplace não é “grátis”: você paga comissão e taxas pelo contrato. O problema é quando esse custo vira invisível no dia a dia — principalmente no cliente fiel, que já conhece sua loja e volta pelo aplicativo. É dinheiro ficando na mesa pedido após pedido.</p></div>
     <div class="card"><h3>Sem porta própria</h3><p>Instagram sem cardápio claro, pedido manual confuso e nenhuma base de clientes sua.</p></div>
     <div class="card"><h3>Sem tempo para postar</h3><p>Presença some nas semanas corridas e o Google fica desatualizado.</p></div>
   </div></div>
@@ -254,16 +254,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   </div>
 
   <div class="snap-block reveal"><h2>Faça a conta com o seu número</h2>
-  <p class="sub">Quanto você paga de comissão para o cliente fiel te achar de novo? Use os números do seu contrato — sem promessa de economia, é só a conta.</p>
+  <p class="sub">Quanto desse custo invisível está ficando na mesa? Some os pedidos do marketplace, seu ticket e a comissão do seu contrato. Não é promessa de economia nem de que todo pedido migra: é enxergar, em reais por mês e por ano, o que hoje passa despercebido.</p>
   <div class="calc">
     <label>Pedidos/mês no marketplace<input id="calcPedidos" type="number" min="0" value="300" inputmode="numeric"></label>
     <label>Ticket médio (R$)<input id="calcTicket" type="number" min="0" step="0.01" value="60" inputmode="decimal"></label>
     <label>Comissão do seu contrato (%)<input id="calcPct" type="number" min="0" max="100" step="0.1" value="23" inputmode="decimal"></label>
   </div>
   <div class="calc-out" aria-live="polite">
-    <p>Comissão estimada: <strong id="calcMes">—</strong>/mês · <strong id="calcAno">—</strong>/ano</p>
+    <p>Custo invisível estimado: <strong id="calcMes">—</strong>/mês · <strong id="calcAno">—</strong>/ano ficando na mesa</p>
     <p class="note" id="calcDiretos">—</p>
-    <p class="note">Conta ilustrativa com os valores que você informou. Taxas reais variam por contrato, entrega e promoções.</p>
+    <p class="note">Conta ilustrativa com os valores que você informou. O marketplace tem valor para apresentar sua loja a cliente novo; a conta aqui é sobre não pagar de novo, sem perceber, para o cliente fiel voltar. Taxas reais variam por contrato, entrega e promoções.</p>
   </div></div>
 
   <div class="snap-block reveal"><h2>Quem faz</h2>
@@ -425,7 +425,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
     document.getElementById('calcAno').textContent=fmt(mes*12);
     var porPedido=t*pct;
     document.getElementById('calcDiretos').textContent=porPedido>0
-      ? 'Se '+Math.ceil(197/porPedido)+' pedidos por mês vierem direto pelo seu canal em vez do marketplace, a comissão evitada nesses pedidos cobre os R$197 do acompanhamento.'
+      ? 'Se '+Math.ceil(197/porPedido)+' pedidos por mês vierem direto pelo seu canal em vez do marketplace, a comissão que deixaria de ficar na mesa nesses pedidos cobre os R$197 do acompanhamento.'
       : 'Informe ticket e comissão para ver quantos pedidos diretos cobrem os R$197.';
   }
   ['calcPedidos','calcTicket','calcPct'].forEach(function(id){
