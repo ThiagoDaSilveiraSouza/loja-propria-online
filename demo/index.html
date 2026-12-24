@@ -1,11 +1,397 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sabor da Praça — demo Loja Própria Online</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#fff7ed;color:#1f2937}header{background:#14532d;color:white;padding:28px 18px}.wrap{max-width:980px;margin:auto;padding:18px}.badge{display:inline-block;background:#ea580c;color:white;padding:6px 10px;border-radius:999px;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.card{background:white;border-radius:18px;padding:18px;box-shadow:0 8px 24px #0001}.price{font-size:24px;font-weight:bold;color:#14532d}button{background:#ea580c;color:white;border:0;border-radius:12px;padding:12px 16px;font-weight:bold;cursor:pointer}.cart{position:sticky;bottom:12px;background:#111827;color:white;border-radius:16px;padding:16px;display:flex;justify-content:space-between;gap:12px;align-items:center}.small{font-size:13px;opacity:.85}input{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:14px 0}</style></head><body>
-<header><div class="wrap"><span class="badge">Marca fictícia para demonstração</span><h1>Sabor da Praça</h1><p>Cardápio próprio, sacola e pedido pelo WhatsApp. Produtos e preços ilustrativos.</p><p class="small">Seg a sáb, 11h às 15h • Entrega demonstrativa R$ 7,00 • Pedido mínimo R$ 25,00</p></div></header>
-<main class="wrap"><input id="busca" placeholder="Buscar prato..."><div id="produtos" class="grid"></div><div class="cart"><div><strong>Sacola:</strong> <span id="resumo">0 itens • R$ 0,00</span><div class="small">Demo: nenhum pedido real é enviado.</div></div><button onclick="finalizar()">Montar pedido no WhatsApp</button></div></main>
-<script src="dados-demo.js"></script><script>
-let cart=[];const fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-function render(){const q=document.getElementById('busca').value.toLowerCase();document.getElementById('produtos').innerHTML=window.LOJA_DEMO.produtos.filter(p=>p.ativo&&(p.nome+p.descricao).toLowerCase().includes(q)).map(p=>`<article class="card"><small>${p.categoria}</small><h2>${p.nome}</h2><p>${p.descricao}</p><p class="price">${fmt(p.preco)}</p><button onclick="add('${p.id}')">Adicionar</button></article>`).join('')||'<p>Nenhum item encontrado.</p>'}
-function add(id){cart.push(window.LOJA_DEMO.produtos.find(p=>p.id===id));const total=cart.reduce((s,p)=>s+p.preco,0);document.getElementById('resumo').textContent=`${cart.length} itens • ${fmt(total)}`}
-function finalizar(){if(!cart.length)return alert('Adicione um item primeiro.');const total=cart.reduce((s,p)=>s+p.preco,0)+window.LOJA_DEMO.operacao.taxa_entrega;alert('Mensagem demonstrativa:\n'+cart.map(p=>'- '+p.nome).join('\n')+'\nTotal com entrega: '+fmt(total))}
-document.getElementById('busca').addEventListener('input',render);render();
-</script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sabor da Praça — demonstração Loja Própria Online</title>
+<meta name="description" content="Demonstração com marca fictícia: cardápio próprio, sacola e pedido montado para o WhatsApp. Nenhum pedido real é enviado.">
+<style>
+:root{--primaria:#14532d;--destaque:#ea580c;--fundo:#fff7ed;--ink:#1f2937;--muted:#5b6472;--linha:#ead9c2;--zap:#075e54;--zap-claro:#dcf8c6;--dock-h:64px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--ink);line-height:1.5;padding-bottom:calc(var(--dock-h) + env(safe-area-inset-bottom,0px) + 18px)}
+img,video{max-width:100%}
+.wrap{width:min(980px,100%);margin:0 auto;padding:18px}
+header.loja{background:linear-gradient(150deg,var(--primaria),#0d3b1f);color:#fff;padding:30px 0 24px}
+.badge{display:inline-block;background:var(--destaque);color:#fff;padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px}
+header.loja h1{font-size:clamp(32px,7vw,52px);line-height:1.05;margin:14px 0 8px;overflow-wrap:anywhere}
+header.loja p{margin:6px 0;max-width:640px}
+.chips-info{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips-info span{border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:700}
+.toolbar{position:sticky;top:0;z-index:20;background:rgba(255,247,237,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+.toolbar .wrap{padding-top:12px;padding-bottom:12px}
+.busca{width:100%;padding:14px 16px;border:1px solid var(--linha);border-radius:14px;font-size:16px;background:#fff;color:var(--ink)}
+.categorias{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.categorias button{flex:none;border:1px solid var(--linha);background:#fff;color:var(--ink);border-radius:999px;padding:9px 15px;font-weight:800;cursor:pointer;font-size:14px}
+.categorias button[aria-pressed="true"]{background:var(--primaria);border-color:var(--primaria);color:#fff}
+h2.secao{font-size:26px;margin:28px 0 6px}
+.sub{color:var(--muted);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(31,41,55,.06);display:flex;flex-direction:column;min-width:0}
+.card small{color:var(--destaque);font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:12px}
+.card h3{margin:6px 0;font-size:20px;overflow-wrap:anywhere}
+.card p{color:var(--muted);margin:0 0 14px;flex:1}
+.card .linha-preco{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.price{font-size:24px;font-weight:900;color:var(--primaria)}
+button{font:inherit}
+.btn{background:var(--destaque);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:900;cursor:pointer;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn.verde{background:var(--primaria)}
+.btn.claro{background:#fff;color:var(--ink);border:1px solid var(--linha)}
+.stepper{display:inline-flex;align-items:center;gap:4px;background:var(--fundo);border:1px solid var(--linha);border-radius:999px;padding:4px}
+.stepper button{width:38px;height:38px;border-radius:999px;border:0;background:var(--primaria);color:#fff;font-size:20px;font-weight:900;cursor:pointer;line-height:1}
+.stepper strong{min-width:30px;text-align:center}
+.vazio{background:#fff;border:1px dashed var(--linha);border-radius:16px;padding:22px;color:var(--muted)}
+.checkout{background:#fff;border:1px solid var(--linha);border-radius:20px;padding:20px;margin-top:14px;min-width:0}
+.item-sacola{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f3e7d3;flex-wrap:wrap}
+.item-sacola .nome{flex:1;min-width:min(200px,100%)}
+.item-sacola .nome strong{display:block;overflow-wrap:anywhere}
+.item-sacola .nome span{color:var(--muted);font-size:14px}
+.totais{margin:16px 0;display:grid;gap:6px}
+.totais div{display:flex;justify-content:space-between;gap:16px}
+.totais .total{font-size:20px;font-weight:900;color:var(--primaria);border-top:1px solid var(--linha);padding-top:10px}
+form.pedido{display:grid;gap:14px;margin-top:18px}
+form.pedido label{font-weight:800;display:block}
+form.pedido input[type="text"],form.pedido textarea,form.pedido select{width:100%;margin-top:7px;padding:13px 14px;border:1px solid var(--linha);border-radius:12px;font:inherit;font-weight:400;background:#fff;color:var(--ink)}
+.segmentado{display:flex;gap:8px;flex-wrap:wrap;margin-top:7px}
+.segmentado label{flex:1;min-width:min(150px,100%);border:1px solid var(--linha);border-radius:12px;padding:12px;text-align:center;cursor:pointer;background:#fff}
+.segmentado input{accent-color:var(--primaria);margin-right:7px}
+.erro{display:none;background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;border-radius:12px;padding:13px 15px;font-weight:700}
+.erro.visivel{display:block}
+.btn-montar{width:100%;padding:17px;font-size:18px;border-radius:14px}
+.nota{color:var(--muted);font-size:14px}
+.cart-bar{position:sticky;bottom:calc(var(--dock-h) + env(safe-area-inset-bottom,0px) + 10px);z-index:25;margin-top:22px;background:#111827;color:#fff;border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 14px 34px rgba(17,24,39,.28)}
+.cart-bar .resumo{min-width:min(220px,100%);flex:1}
+.cart-bar .btn{flex:1;min-width:min(240px,100%)}
+.cart-bar .small{font-size:13px;opacity:.85}
+/* Dock flutuante: voltar + consultoria, sempre à mão */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(23,19,16,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+.dock-inner{width:min(980px,100%);margin:0 auto;display:flex;gap:10px}
+.dock button,.dock a{flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 12px;border-radius:999px;font-weight:900;text-decoration:none;text-align:center;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock .voltar{background:transparent;color:#fff7ea;border:1px solid rgba(255,247,234,.5);cursor:pointer}
+.dock .consultoria{background:#f2b705;color:#171310;border:1px solid #f2b705}
+.toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(var(--dock-h) + env(safe-area-inset-bottom,0px) + 84px);z-index:50;background:#111827;color:#fff;border-radius:999px;padding:12px 18px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100vw - 32px);text-align:center}
+.toast.visivel{opacity:1;transform:translate(-50%,0)}
+/* Simulação do WhatsApp em tela (sem alert, sem envio real) */
+.zap{display:none;margin-top:14px}
+.zap.visivel{display:block}
+.zap-fone{width:min(460px,100%);margin:0 auto;background:#ece5dd;border-radius:24px;overflow:hidden;border:1px solid #d6cbb8;box-shadow:0 18px 44px rgba(31,41,55,.18)}
+.zap-topo{background:var(--zap);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.zap-avatar{flex:none;width:42px;height:42px;border-radius:999px;background:#25d366;color:#063b2e;display:flex;align-items:center;justify-content:center;font-weight:900}
+.zap-topo strong{display:block;line-height:1.2;overflow-wrap:anywhere}
+.zap-topo span{font-size:13px;opacity:.85}
+.zap-corpo{padding:18px 14px 22px;background-image:radial-gradient(rgba(7,94,84,.07) 1px,transparent 1px);background-size:18px 18px}
+.zap-dia{text-align:center;margin-bottom:14px}
+.zap-dia span{background:#fff;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:700;color:var(--muted);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.zap-balao{background:var(--zap-claro);border-radius:12px;border-top-right-radius:2px;padding:13px 14px 8px;margin-left:auto;max-width:92%;box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.zap-balao pre{margin:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.zap-meta{text-align:right;font-size:12px;color:#5b7a68;margin-top:6px}
+.zap-acoes{width:min(460px,100%);margin:16px auto 0;display:grid;gap:10px}
+.zap-acoes .btn,.zap-acoes a.btn{text-align:center;text-decoration:none;padding:15px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--destaque);outline-offset:2px}
+@media(max-width:560px){
+  .wrap{padding:14px}
+  .checkout{padding:16px}
+  .dock button,.dock a{font-size:14px;padding:12px 8px}
+  .cart-bar{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="loja">
+  <div class="wrap">
+    <span class="badge">Marca fictícia para demonstração</span>
+    <h1 id="loja-nome">Sabor da Praça</h1>
+    <p>Cardápio próprio, sacola e pedido pronto no WhatsApp — do jeito que fica na sua loja. Produtos e preços ilustrativos; nenhum pedido real é enviado nesta demonstração.</p>
+    <div class="chips-info" id="loja-info"></div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <input class="busca" id="busca" type="search" placeholder="Buscar prato..." aria-label="Buscar prato">
+    <div class="categorias" id="categorias" role="group" aria-label="Categorias do cardápio"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <h2 class="secao">Cardápio</h2>
+  <p class="sub">Monte a sacola como seu cliente faria.</p>
+  <div id="produtos" class="grid"></div>
+
+  <h2 class="secao" id="sacola-titulo">Sua sacola</h2>
+  <p class="sub">Confira os itens, diga como quer receber e monte a mensagem do pedido.</p>
+  <section class="checkout" aria-labelledby="sacola-titulo">
+    <div id="itens-sacola"></div>
+    <div class="totais" id="totais" aria-live="polite"></div>
+    <form class="pedido" id="form-pedido" novalidate>
+      <label>Seu nome
+        <input type="text" id="campo-nome" autocomplete="name" placeholder="Ex.: Maria">
+      </label>
+      <div>
+        <strong>Como quer receber?</strong>
+        <div class="segmentado" role="radiogroup" aria-label="Entrega ou retirada">
+          <label><input type="radio" name="recebimento" value="entrega" checked>Entrega</label>
+          <label><input type="radio" name="recebimento" value="retirada">Retirada no local</label>
+        </div>
+      </div>
+      <label id="bloco-endereco">Endereço de entrega
+        <input type="text" id="campo-endereco" autocomplete="street-address" placeholder="Rua, número, bairro">
+      </label>
+      <label>Pagamento
+        <select id="campo-pagamento"></select>
+      </label>
+      <label>Observação (opcional)
+        <textarea id="campo-obs" rows="2" placeholder="Ex.: sem cebola, troco para R$ 50..."></textarea>
+      </label>
+      <p class="erro" id="erro-pedido" role="alert"></p>
+      <button type="submit" class="btn verde btn-montar">Montar pedido no WhatsApp</button>
+      <p class="nota">Na loja real, este botão abre o WhatsApp da casa com a mensagem pronta. Aqui, a mensagem aparece simulada na tela, sem enviar nada.</p>
+    </form>
+  </section>
+
+  <section class="zap" id="zap" aria-labelledby="zap-titulo">
+    <h2 class="secao" id="zap-titulo">É assim que o pedido chega</h2>
+    <p class="sub">Mensagem real do pedido que você montou, simulada em tela — nada foi enviado.</p>
+    <div class="zap-fone" role="img" aria-label="Simulação de conversa de WhatsApp com a mensagem do pedido">
+      <div class="zap-topo">
+        <span class="zap-avatar" id="zap-avatar">SP</span>
+        <div><strong id="zap-loja">Sabor da Praça</strong><span>demonstração · nenhum envio real</span></div>
+      </div>
+      <div class="zap-corpo">
+        <div class="zap-dia"><span>HOJE</span></div>
+        <div class="zap-balao">
+          <pre id="zap-mensagem"></pre>
+          <div class="zap-meta"><span id="zap-hora"></span> ✓✓</div>
+        </div>
+      </div>
+    </div>
+    <div class="zap-acoes">
+      <a class="btn" id="zap-consultoria" href="https://wa.me/5521969636218?text=Oi%2C%20Thiago!%20Testei%20a%20demonstra%C3%A7%C3%A3o%20do%20card%C3%A1pio%20e%20quero%20a%20consultoria%20de%20R%2450%20para%20montar%20o%20canal%20pr%C3%B3prio%20da%20minha%20loja.%20(origem%3A%20demo)" target="_blank" rel="noopener">Quero isso na minha loja — consultoria R$50</a>
+      <button type="button" class="btn claro" id="zap-copiar">Copiar a mensagem do pedido</button>
+      <button type="button" class="btn claro" id="zap-editar">Editar o pedido</button>
+    </div>
+  </section>
+
+  <div class="cart-bar" id="cart-bar">
+    <div class="resumo"><strong>Sacola:</strong> <span id="resumo">0 itens • R$ 0,00</span>
+      <div class="small">Demonstração: nenhum pedido real é enviado.</div>
+    </div>
+    <button type="button" class="btn" id="btn-ir-sacola">Montar pedido no WhatsApp</button>
+  </div>
+</main>
+
+<nav class="dock" aria-label="Voltar ou pedir a consultoria">
+  <div class="dock-inner">
+    <button type="button" class="voltar" id="btn-voltar">← Voltar</button>
+    <a class="consultoria" href="https://wa.me/5521969636218?text=Oi%2C%20Thiago!%20Quero%20a%20consultoria%20de%20R%2450%20para%20montar%20o%20canal%20pr%C3%B3prio%20da%20minha%20loja.%20(origem%3A%20demo)" target="_blank" rel="noopener">Consultoria R$50</a>
+  </div>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="dados-demo.js"></script>
+<script>
+(function(){
+  "use strict";
+  var D = window.LOJA_DEMO;
+  var fmt = function(v){ return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); };
+  var esc = function(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); };
+  var sacola = {}; /* id -> quantidade */
+  var categoriaAtiva = "Todas";
+  var toastTimer = null;
+
+  if (D.tema) {
+    var r = document.documentElement.style;
+    if (D.tema.cor_primaria) r.setProperty("--primaria", D.tema.cor_primaria);
+    if (D.tema.cor_destaque) r.setProperty("--destaque", D.tema.cor_destaque);
+    if (D.tema.fundo) r.setProperty("--fundo", D.tema.fundo);
+  }
+  document.getElementById("loja-nome").textContent = D.cliente.nome;
+  document.getElementById("zap-loja").textContent = D.cliente.nome;
+  document.getElementById("zap-avatar").textContent = (D.tema && D.tema.logo_texto) || "SP";
+  document.getElementById("loja-info").innerHTML =
+    "<span>" + esc(D.cliente.horarios) + "</span>" +
+    "<span>Entrega demonstrativa " + fmt(D.operacao.taxa_entrega) + "</span>" +
+    "<span>Pedido mínimo " + fmt(D.operacao.pedido_minimo) + "</span>" +
+    "<span>Tempo estimado " + D.operacao.tempo_estimado_min + " min</span>";
+  document.getElementById("campo-pagamento").innerHTML =
+    D.operacao.pagamentos.map(function(p){ return "<option>" + esc(p) + "</option>"; }).join("");
+
+  function toast(msg){
+    var t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("visivel");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("visivel"); }, 2600);
+  }
+  function produto(id){ return D.produtos.find(function(p){ return p.id === id; }); }
+  function itens(){
+    return Object.keys(sacola).filter(function(id){ return sacola[id] > 0; })
+      .map(function(id){ return { produto: produto(id), qtd: sacola[id] }; });
+  }
+  function subtotal(){ return itens().reduce(function(s,i){ return s + i.produto.preco * i.qtd; }, 0); }
+  function recebimento(){ return document.querySelector('input[name="recebimento"]:checked').value; }
+  function taxa(){ return recebimento() === "entrega" ? D.operacao.taxa_entrega : 0; }
+
+  function renderCategorias(){
+    var cats = ["Todas"].concat(D.categorias);
+    document.getElementById("categorias").innerHTML = cats.map(function(c){
+      return '<button type="button" data-categoria="' + esc(c) + '" aria-pressed="' + (c === categoriaAtiva) + '">' + esc(c) + "</button>";
+    }).join("");
+  }
+  function stepper(id){
+    var q = sacola[id] || 0;
+    if (!q) return '<button type="button" class="btn" data-adicionar="' + id + '">Adicionar</button>';
+    return '<span class="stepper"><button type="button" data-diminuir="' + id + '" aria-label="Diminuir quantidade">−</button>' +
+      "<strong>" + q + '</strong><button type="button" data-adicionar="' + id + '" aria-label="Aumentar quantidade">+</button></span>';
+  }
+  function renderProdutos(){
+    var q = document.getElementById("busca").value.trim().toLowerCase();
+    var lista = D.produtos.filter(function(p){
+      return p.ativo &&
+        (categoriaAtiva === "Todas" || p.categoria === categoriaAtiva) &&
+        (p.nome + " " + p.descricao).toLowerCase().indexOf(q) !== -1;
+    });
+    document.getElementById("produtos").innerHTML = lista.length ? lista.map(function(p){
+      return '<article class="card"><small>' + esc(p.categoria) + (p.destaque ? " · destaque" : "") + "</small>" +
+        "<h3>" + esc(p.nome) + "</h3><p>" + esc(p.descricao) + "</p>" +
+        '<div class="linha-preco"><span class="price">' + fmt(p.preco) + "</span>" + stepper(p.id) + "</div></article>";
+    }).join("") : '<p class="vazio">Nenhum item encontrado nessa busca. Tente outra palavra ou categoria.</p>';
+  }
+  function renderSacola(){
+    var lista = itens();
+    var box = document.getElementById("itens-sacola");
+    box.innerHTML = lista.length ? lista.map(function(i){
+      return '<div class="item-sacola"><div class="nome"><strong>' + esc(i.produto.nome) + "</strong>" +
+        "<span>" + fmt(i.produto.preco) + " cada</span></div>" + stepper(i.produto.id) +
+        "<strong>" + fmt(i.produto.preco * i.qtd) + "</strong></div>";
+    }).join("") : '<p class="vazio">Sua sacola está vazia. Adicione um item do cardápio para montar o pedido.</p>';
+    var sub = subtotal(), tx = lista.length ? taxa() : 0;
+    document.getElementById("totais").innerHTML =
+      "<div><span>Subtotal</span><span>" + fmt(sub) + "</span></div>" +
+      "<div><span>" + (recebimento() === "entrega" ? "Entrega (demonstrativa)" : "Retirada no local") + "</span><span>" + (tx ? fmt(tx) : "grátis") + "</span></div>" +
+      '<div class="total"><span>Total</span><span>' + fmt(sub + tx) + "</span></div>" +
+      (sub > 0 && sub < D.operacao.pedido_minimo
+        ? '<p class="nota">Pedido mínimo demonstrativo de ' + fmt(D.operacao.pedido_minimo) + " — faltam " + fmt(D.operacao.pedido_minimo - sub) + " em itens.</p>" : "");
+    var n = lista.reduce(function(s,i){ return s + i.qtd; }, 0);
+    document.getElementById("resumo").textContent =
+      n + (n === 1 ? " item" : " itens") + " • " + fmt(sub);
+  }
+  function render(){ renderCategorias(); renderProdutos(); renderSacola(); }
+
+  document.addEventListener("click", function(e){
+    var add = e.target.closest("[data-adicionar]");
+    var dim = e.target.closest("[data-diminuir]");
+    var cat = e.target.closest("[data-categoria]");
+    if (add) {
+      sacola[add.getAttribute("data-adicionar")] = (sacola[add.getAttribute("data-adicionar")] || 0) + 1;
+      render();
+      toast(produto(add.getAttribute("data-adicionar")).nome + " na sacola.");
+    }
+    if (dim) {
+      var id = dim.getAttribute("data-diminuir");
+      sacola[id] = Math.max(0, (sacola[id] || 0) - 1);
+      render();
+    }
+    if (cat) { categoriaAtiva = cat.getAttribute("data-categoria"); render(); }
+  });
+  document.getElementById("busca").addEventListener("input", renderProdutos);
+  document.querySelectorAll('input[name="recebimento"]').forEach(function(radio){
+    radio.addEventListener("change", function(){
+      document.getElementById("bloco-endereco").style.display = recebimento() === "entrega" ? "" : "none";
+      renderSacola();
+    });
+  });
+
+  function erro(msg){
+    var box = document.getElementById("erro-pedido");
+    box.textContent = msg || "";
+    box.classList.toggle("visivel", !!msg);
+    if (msg) box.scrollIntoView({behavior:"smooth", block:"center"});
+  }
+  document.getElementById("btn-ir-sacola").addEventListener("click", function(){
+    if (!itens().length) { toast("Adicione um item do cardápio primeiro."); return; }
+    document.getElementById("sacola-titulo").scrollIntoView({behavior:"smooth"});
+    setTimeout(function(){ document.getElementById("campo-nome").focus({preventScroll:true}); }, 450);
+  });
+
+  function montarMensagem(){
+    var nome = document.getElementById("campo-nome").value.trim();
+    var endereco = document.getElementById("campo-endereco").value.trim();
+    var pagamento = document.getElementById("campo-pagamento").value;
+    var obs = document.getElementById("campo-obs").value.trim();
+    var linhas = ["Olá, " + D.cliente.nome + "! Quero fazer um pedido:", ""];
+    itens().forEach(function(i){
+      linhas.push("• " + i.qtd + "x " + i.produto.nome + " — " + fmt(i.produto.preco * i.qtd));
+    });
+    linhas.push("", "Subtotal: " + fmt(subtotal()));
+    linhas.push(recebimento() === "entrega" ? "Entrega: " + fmt(taxa()) : "Retirada no local: grátis");
+    linhas.push("Total: " + fmt(subtotal() + taxa()), "");
+    linhas.push("Nome: " + nome);
+    linhas.push(recebimento() === "entrega" ? "Entrega em: " + endereco : "Vou retirar no local (" + D.cliente.endereco + ")");
+    linhas.push("Pagamento: " + pagamento);
+    if (obs) linhas.push("Observação: " + obs);
+    linhas.push("", "Pedido montado pelo cardápio próprio (demonstração Loja Própria Online).");
+    return linhas.join("\n");
+  }
+
+  document.getElementById("form-pedido").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (!itens().length) { erro("Sua sacola está vazia — adicione um item do cardápio para montar o pedido."); return; }
+    if (subtotal() < D.operacao.pedido_minimo) {
+      erro("Pedido mínimo demonstrativo de " + fmt(D.operacao.pedido_minimo) + " em itens. Faltam " + fmt(D.operacao.pedido_minimo - subtotal()) + ".");
+      return;
+    }
+    if (!document.getElementById("campo-nome").value.trim()) {
+      erro("Diga seu nome para a loja saber de quem é o pedido.");
+      document.getElementById("campo-nome").focus();
+      return;
+    }
+    if (recebimento() === "entrega" && !document.getElementById("campo-endereco").value.trim()) {
+      erro("Informe o endereço de entrega, ou escolha retirada no local.");
+      document.getElementById("campo-endereco").focus();
+      return;
+    }
+    erro("");
+    document.getElementById("zap-mensagem").textContent = montarMensagem();
+    document.getElementById("zap-hora").textContent =
+      new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+    var zap = document.getElementById("zap");
+    zap.classList.add("visivel");
+    zap.scrollIntoView({behavior:"smooth"});
+    toast("Pedido montado! Veja a mensagem simulada abaixo.");
+  });
+
+  document.getElementById("zap-copiar").addEventListener("click", function(){
+    var texto = document.getElementById("zap-mensagem").textContent;
+    function ok(){ toast("Mensagem copiada."); }
+    function falhou(){ toast("Não consegui copiar aqui — selecione o texto da mensagem."); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(ok, falhou);
+    } else falhou();
+  });
+  document.getElementById("zap-editar").addEventListener("click", function(){
+    document.getElementById("sacola-titulo").scrollIntoView({behavior:"smooth"});
+  });
+
+  /* Voltar: dentro do overlay da landing (ou do painel) pede o fechamento à página
+     que abriu; aberta direto, volta para a landing na seção da demonstração. */
+  document.getElementById("btn-voltar").addEventListener("click", function(){
+    if (window.parent !== window) {
+      window.parent.postMessage({type:"loja-propria:fechar-demo"}, "*");
+      return;
+    }
+    if (location.pathname.indexOf("/modelo-escalavel/") !== -1) {
+      location.href = "../../marca-loja-fora-ifood/landing/index.html#demonstracao";
+    } else {
+      location.href = "../index.html#demonstracao";
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

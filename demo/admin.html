@@ -1,1 +1,131 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin demo — Loja Própria Online</title><style>body{font-family:Arial,sans-serif;background:#f3f4f6;margin:0}.wrap{max-width:980px;margin:auto;padding:20px}.card{background:white;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 6px 20px #0001}table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #eee;text-align:left}button{border:0;border-radius:10px;padding:9px 12px;background:#14532d;color:white;font-weight:bold;cursor:pointer}.warn{background:#fff7ed;border:1px solid #fdba74}</style></head><body><main class="wrap"><h1>Painel do dono — demo</h1><p>Marca fictícia Sabor da Praça. Em produção, login do proprietário e dados na estrutura do cliente.</p><section class="card"><h2>Resumo demonstrativo</h2><p>Acessos: 0 • Sacolas: 0 • Cliques WhatsApp: 0 • Pedidos relatados: 0</p><p>Zeros são mostrados de propósito: relatório honesto, sem número inventado.</p></section><section class="card"><h2>Produtos</h2><table><thead><tr><th>Produto</th><th>Categoria</th><th>Preço</th><th>Status</th><th>Ação</th></tr></thead><tbody id="rows"></tbody></table></section><section class="card warn"><h2>Relatório mensal</h2><p>Funil: acessos → produto visto → sacola → WhatsApp → pedido relatado pelo dono. Leitura com uma variável por vez.</p></section></main><script src="dados-demo.js"></script><script>const fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});function render(){document.getElementById('rows').innerHTML=window.LOJA_DEMO.produtos.map((p,i)=>`<tr><td>${p.nome}</td><td>${p.categoria}</td><td>${fmt(p.preco)}</td><td>${p.ativo?'Ativo':'Pausado'}</td><td><button onclick="toggle(${i})">${p.ativo?'Pausar':'Ativar'}</button></td></tr>`).join('')}function toggle(i){window.LOJA_DEMO.produtos[i].ativo=!window.LOJA_DEMO.produtos[i].ativo;render()}render();</script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel do dono (demo) — Loja Própria Online</title>
+<meta name="description" content="Demonstração do painel do dono com marca fictícia Sabor da Praça: produtos, pausar/ativar e relatório com zeros à mostra.">
+<style>
+:root{--primaria:#14532d;--destaque:#ea580c;--ink:#1f2937;--muted:#5b6472;--linha:#e5e7eb;--dock-h:64px}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f3f4f6;color:var(--ink);margin:0;line-height:1.5;padding-bottom:calc(var(--dock-h) + env(safe-area-inset-bottom,0px) + 18px)}
+.wrap{width:min(980px,100%);margin:0 auto;padding:20px}
+.badge{display:inline-block;background:var(--destaque);color:#fff;padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px}
+h1{font-size:clamp(28px,6vw,42px);margin:14px 0 8px;overflow-wrap:anywhere}
+.sub{color:var(--muted);max-width:680px}
+.card{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:20px;margin:16px 0;min-width:0}
+.card h2{margin-top:0}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px}
+.numero{background:#f9fafb;border:1px solid var(--linha);border-radius:14px;padding:16px}
+.numero strong{display:block;font-size:30px;color:var(--primaria)}
+.numero span{color:var(--muted);font-size:14px}
+.tabela-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:520px}
+td,th{padding:11px 10px;border-bottom:1px solid var(--linha);text-align:left;vertical-align:top}
+th{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.status{font-weight:800}
+.status.ativo{color:var(--primaria)}
+.status.pausado{color:var(--destaque)}
+button{font:inherit;border:0;border-radius:10px;padding:9px 14px;background:var(--primaria);color:#fff;font-weight:800;cursor:pointer}
+button.pausar{background:#fff;color:var(--destaque);border:1px solid var(--destaque)}
+.warn{background:#fff7ed;border-color:#fdba74}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(23,19,16,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+.dock-inner{width:min(980px,100%);margin:0 auto;display:flex;gap:10px}
+.dock button,.dock a{flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 12px;border-radius:999px;font-weight:900;text-decoration:none;text-align:center;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock .voltar{background:transparent;color:#fff7ea;border:1px solid rgba(255,247,234,.5);cursor:pointer}
+.dock .consultoria{background:#f2b705;color:#171310;border:1px solid #f2b705}
+.toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(var(--dock-h) + env(safe-area-inset-bottom,0px) + 22px);z-index:50;background:#111827;color:#fff;border-radius:999px;padding:12px 18px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100vw - 32px);text-align:center}
+.toast.visivel{opacity:1;transform:translate(-50%,0)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--destaque);outline-offset:2px}
+@media(max-width:560px){.wrap{padding:14px}.card{padding:16px}.dock button,.dock a{font-size:14px;padding:12px 8px}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="badge">Marca fictícia para demonstração</span>
+  <h1>Painel do dono — Sabor da Praça</h1>
+  <p class="sub">É aqui que o dono acompanha o canal próprio: produtos, preços e o relatório do mês. Em produção, login do proprietário e dados na estrutura do cliente — nada fica preso com a gente.</p>
+
+  <section class="card">
+    <h2>Resumo demonstrativo</h2>
+    <div class="numeros">
+      <div class="numero"><strong>0</strong><span>acessos ao cardápio</span></div>
+      <div class="numero"><strong>0</strong><span>sacolas montadas</span></div>
+      <div class="numero"><strong>0</strong><span>cliques para o WhatsApp</span></div>
+      <div class="numero"><strong>0</strong><span>pedidos relatados pelo dono</span></div>
+    </div>
+    <p>Zeros são mostrados de propósito: relatório honesto, sem número inventado. Na loja real, estes números vêm da medição do seu canal.</p>
+  </section>
+
+  <section class="card">
+    <h2>Produtos do cardápio</h2>
+    <p class="sub">Pause o que acabou hoje e reative quando voltar — o cardápio do cliente acompanha na hora. Teste aqui:</p>
+    <div class="tabela-wrap">
+      <table>
+        <thead><tr><th>Produto</th><th>Categoria</th><th>Preço</th><th>Status</th><th>Ação</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card warn">
+    <h2>Relatório mensal</h2>
+    <p>Funil: acessos → produto visto → sacola → WhatsApp → pedido relatado pelo dono. Leitura com uma variável por vez, para decidir com número real — inclusive quando o número é zero.</p>
+  </section>
+</main>
+
+<nav class="dock" aria-label="Voltar ou pedir a consultoria">
+  <div class="dock-inner">
+    <button type="button" class="voltar" id="btn-voltar">← Voltar</button>
+    <a class="consultoria" href="https://wa.me/5521969636218?text=Oi%2C%20Thiago!%20Quero%20a%20consultoria%20de%20R%2450%20para%20montar%20o%20canal%20pr%C3%B3prio%20da%20minha%20loja.%20(origem%3A%20demo-admin)" target="_blank" rel="noopener">Consultoria R$50</a>
+  </div>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="dados-demo.js"></script>
+<script>
+(function(){
+  "use strict";
+  var fmt = function(v){ return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); };
+  var esc = function(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); };
+  var toastTimer = null;
+  function toast(msg){
+    var t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("visivel");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("visivel"); }, 2600);
+  }
+  function render(){
+    document.getElementById("rows").innerHTML = window.LOJA_DEMO.produtos.map(function(p,i){
+      return "<tr><td><strong>" + esc(p.nome) + "</strong></td><td>" + esc(p.categoria) + "</td><td>" + fmt(p.preco) + "</td>" +
+        '<td class="status ' + (p.ativo ? "ativo" : "pausado") + '">' + (p.ativo ? "Ativo" : "Pausado") + "</td>" +
+        '<td><button type="button" class="' + (p.ativo ? "pausar" : "") + '" data-alternar="' + i + '">' + (p.ativo ? "Pausar" : "Ativar") + "</button></td></tr>";
+    }).join("");
+  }
+  document.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-alternar]");
+    if (!btn) return;
+    var p = window.LOJA_DEMO.produtos[Number(btn.getAttribute("data-alternar"))];
+    p.ativo = !p.ativo;
+    render();
+    toast(p.nome + (p.ativo ? " reativado no cardápio." : " pausado no cardápio."));
+  });
+  document.getElementById("btn-voltar").addEventListener("click", function(){
+    if (window.parent !== window) {
+      window.parent.postMessage({type:"loja-propria:fechar-demo"}, "*");
+      return;
+    }
+    if (location.pathname.indexOf("/modelo-escalavel/") !== -1) {
+      location.href = "../../marca-loja-fora-ifood/landing/index.html#demonstracao";
+    } else {
+      location.href = "../index.html#demonstracao";
+    }
+  });
+  render();
+})();
+</script>
+</body>
+</html>
