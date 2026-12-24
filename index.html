@@ -4,7 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sua loja vendendo também fora do iFood — Loja Própria Online</title>
-<meta name="description" content="Canal próprio de pedidos, presença toda semana e relatório de números reais para negócio local de Teresópolis. Consultoria inicial R$50.">
+<meta name="description" content="Canal próprio de pedidos, presença toda semana e relatório de números reais para negócio local de Teresópolis e cidades médias. Consultoria inicial R$50.">
+<link rel="canonical" href="https://thiagodasilveirasouza.github.io/loja-propria-online/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Loja Própria Online">
+<meta property="og:title" content="Sua loja vendendo também fora do iFood — Loja Própria Online">
+<meta property="og:description" content="Canal próprio de pedidos no WhatsApp, presença toda semana e relatório de números reais. Consultoria inicial R$50.">
+<meta property="og:url" content="https://thiagodasilveirasouza.github.io/loja-propria-online/">
+<meta property="og:image" content="https://thiagodasilveirasouza.github.io/loja-propria-online/assets/hero-ingredientes-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sua loja vendendo também fora do iFood">
+<meta name="twitter:description" content="Canal próprio, presença toda semana e relatório honesto. Consultoria R$50.">
+<meta name="twitter:image" content="https://thiagodasilveirasouza.github.io/loja-propria-online/assets/hero-ingredientes-poster.jpg">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
@@ -87,6 +99,19 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 .reveal.in .card:nth-child(2){transition-delay:.08s}.reveal.in .card:nth-child(3){transition-delay:.16s}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;scroll-snap-type:none}.reveal,.reveal .card{opacity:1;transform:none;transition:none}.parallax-sticky{opacity:1}.parallax-sticky::before{display:none}}
 @media(prefers-reduced-motion:reduce){.cta,.card{transition:none}.parallax-food{height:auto}.parallax-sticky{position:relative;height:auto;min-height:82svh}.parallax-food-img,.parallax-food-content{transform:none;will-change:auto}.parallax-food-content,.parallax-food-content>*{opacity:1}}
+
+.demo-frame{width:100%;height:640px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px}
+.calc label{font-weight:800;display:block}
+.calc input{width:100%;margin-top:8px;padding:14px;border-radius:12px;border:1px solid var(--line);background:#171310;color:var(--ink);font-size:18px}
+.calc-out{background:var(--card);border:1px solid var(--accent);border-radius:18px;padding:22px;margin-top:16px}
+.calc-out strong{color:var(--accent);font-size:26px}
+table.compare{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden}
+table.compare th,table.compare td{padding:14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.compare th{color:var(--butter)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;font-weight:700}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:640px){.demo-frame{height:560px}table.compare th,table.compare td{padding:10px;font-size:14px}}
 </style>
 <noscript><style>.reveal,.reveal .card{opacity:1;transform:none}.parallax-food{height:auto}.parallax-sticky{position:relative;height:auto;min-height:82svh}.parallax-food-content,.parallax-food-content>*{opacity:1;transform:none}</style></noscript>
 </head>
@@ -97,7 +122,7 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
       <img src="assets/logo.png" alt="Logo Loja Própria Online" width="44" height="44">
       <span>Loja Própria Online<small>Sua porta própria</small></span>
     </a>
-    <a class="header-cta" href="https://wa.me/5521969636218?text=Oi%2C%20Thiago!%20Quero%20a%20consultoria%20de%20R%2450%20para%20montar%20o%20canal%20pr%C3%B3prio%20da%20minha%20loja.">Consultoria R$50</a>
+    <a class="header-cta" data-cta="header" href="https://wa.me/5521969636218?text=Oi%2C%20Thiago!%20Quero%20a%20consultoria%20de%20R%2450%20para%20montar%20o%20canal%20pr%C3%B3prio%20da%20minha%20loja.">Consultoria R$50</a>
   </div>
 </header>
 <section class="hero-full" aria-label="Sua loja fora do iFood">
@@ -110,8 +135,7 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
     <p class="hero-kicker">Sua loja fora do iFood</p>
     <h1>Sua loja vendendo <em>também fora do iFood</em>, com canal próprio.</h1>
     <p class="sub">Você não precisa sair do marketplace. Precisa de uma porta própria para o cliente que já te conhece comprar direto: cardápio com pedido no WhatsApp, presença toda semana e relatório de números reais.</p>
-    <!-- CONFIG: confirmar número antes de publicar -->
-    <a class="cta" href="https://wa.me/5521969636218?text=Oi%2C%20Thiago!%20Quero%20a%20consultoria%20de%20R%2450%20para%20montar%20o%20canal%20pr%C3%B3prio%20da%20minha%20loja.">Quero a consultoria de R$50</a>
+    <a class="cta" data-cta="whatsapp" href="https://wa.me/5521969636218?text=Oi%2C%20Thiago!%20Quero%20a%20consultoria%20de%20R%2450%20para%20montar%20o%20canal%20pr%C3%B3prio%20da%20minha%20loja.">Quero a consultoria de R$50</a>
     <a class="cta alt" href="#como-funciona">Como funciona</a>
     <p class="note">45 minutos, mapa do seu negócio e 3 estratégias priorizadas. Se fechar a implantação em 7 dias, os R$50 abatem.</p>
     <p class="hero-caption">Seu pedido, direto na sua loja.</p>
@@ -129,8 +153,8 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 </div>
   <section class="parallax-food" data-parallax aria-label="Cliente que já conhece sua loja comprando direto">
    <div class="parallax-sticky">
-    <video class="parallax-food-img" id="parallaxVideo" muted playsinline preload="auto" disablepictureinpicture poster="assets/pizza-queijo.jpg" aria-label="Vídeo realista de pizza de queijo com fatia levantada e queijo esticando">
-      <source src="assets/pizza-scrub.mp4" type="video/mp4">
+    <video class="parallax-food-img" id="parallaxVideo" muted playsinline preload="metadata" disablepictureinpicture data-lazy-video poster="assets/pizza-queijo.jpg" aria-label="Vídeo realista de pizza de queijo com fatia levantada e queijo esticando">
+      <source data-src="assets/pizza-scrub.mp4" type="video/mp4">
       <img src="assets/pizza-queijo.jpg" alt="Pizza de queijo com fatia levantada e queijo esticando" loading="lazy" decoding="async">
     </video>
     <div class="parallax-food-content">
@@ -156,21 +180,65 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
   </div>
   </div><p class="note reveal">Sua parte: aprovar postagem e mandar foto do celular, uns 15 minutos por semana. Estrutura, contas e base de clientes ficam no seu nome.</p>
 
+  
+  <div class="snap-block reveal"><h2>Veja como fica</h2>
+  <p class="sub">Demonstração com <strong>marca fictícia “Sabor da Praça”</strong> — produtos e preços ilustrativos. É o mesmo modelo que adaptamos para a sua loja: cardápio, sacola e pedido pronto no WhatsApp.</p>
+  <iframe class="demo-frame" title="Demonstração Sabor da Praça" src="demo/index.html" loading="lazy"></iframe>
+  <p><a class="cta alt" href="demo/index.html" target="_blank" rel="noopener">Abrir demonstração</a>
+  <a class="cta alt" href="demo/admin.html" target="_blank" rel="noopener">Ver painel do dono (demo)</a></p></div>
+
+  <div class="snap-block reveal"><h2>Faça a conta com o seu número</h2>
+  <p class="sub">Quanto você paga de comissão para o cliente fiel te achar de novo? Use os números do seu contrato — sem promessa de economia, é só a conta.</p>
+  <div class="calc">
+    <label>Pedidos/mês no marketplace<input id="calcPedidos" type="number" min="0" value="300" inputmode="numeric"></label>
+    <label>Ticket médio (R$)<input id="calcTicket" type="number" min="0" step="0.01" value="60" inputmode="decimal"></label>
+    <label>Comissão do seu contrato (%)<input id="calcPct" type="number" min="0" max="100" step="0.1" value="23" inputmode="decimal"></label>
+  </div>
+  <div class="calc-out" aria-live="polite">
+    <p>Comissão estimada: <strong id="calcMes">—</strong>/mês · <strong id="calcAno">—</strong>/ano</p>
+    <p class="note" id="calcDiretos">—</p>
+    <p class="note">Conta ilustrativa com os valores que você informou. Taxas reais variam por contrato, entrega e promoções.</p>
+  </div></div>
+
+  <div class="snap-block reveal"><h2>Quem faz</h2>
+  <div class="card"><h3>Thiago da Silveira Souza</h3>
+  <p>Desenvolvedor front-end de Teresópolis, com experiência em e-commerce. Eu monto seu canal próprio e configuro o Muse para o seu negócio; estrutura, contas e base de clientes ficam <strong>no seu nome</strong>. Nada é publicado sem sua aprovação.</p></div>
+  <p class="note">Atendemos: </p><div class="chips"><span>Restaurante</span><span>Pizzaria</span><span>Lanchonete</span><span>Marmita</span><span>Confeitaria</span><span>Mercadinho</span><span>Pet shop</span><span>Loja de bairro</span></div></div>
+
+  <div class="snap-block reveal"><h2>O que entra nos R$197/mês</h2>
+  <div class="grid">
+    <div class="card"><h3>Entra</h3><ul><li>3 postagens/semana para aprovação</li><li>Calendário da semana seguinte</li><li>Até 2 ajustes no canal próprio</li><li>Relatório mensal de 1 página + reunião de 30 min</li><li>Suporte em horário comercial</li></ul></div>
+    <div class="card"><h3>Não entra</h3><ul><li>Verba de anúncio e taxas de plataforma/entrega</li><li>Atendimento ao seu cliente final</li><li>Foto/vídeo presencial</li><li>Promessa de venda, lucro ou posição no Google</li></ul></div>
+    <div class="card"><h3>Implantação</h3><ul><li>Consultoria e coleta do cardápio/fotos</li><li>Canal próprio no ar com QR/link</li><li>Treinamento rápido do painel</li><li>Primeiro calendário de postagens</li></ul></div>
+  </div></div>
+
+  <div class="snap-block reveal"><h2>Comparando sem atacar ninguém</h2>
+  <table class="compare"><tr><th></th><th>Marketplace</th><th>Canal próprio</th><th>Só software de cardápio</th></tr>
+  <tr><td>Comissão por pedido</td><td>Sim, pelo contrato</td><td>Sem nossa comissão</td><td>Mensalidade do software</td></tr>
+  <tr><td>Base de clientes</td><td>Da plataforma</td><td>Sua, com consentimento</td><td>Depende do plano</td></tr>
+  <tr><td>Presença semanal</td><td>—</td><td>3 posts/semana</td><td>Você faz</td></tr>
+  <tr><td>Relatório e leitura</td><td>Painel da plataforma</td><td>Mensal, números reais</td><td>Painel do software</td></tr></table></div>
+
   <div class="snap-block reveal"><h2>Perguntas diretas</h2>
   <div class="faq">
     <details><summary>Preciso sair do iFood?</summary><p>Não. Ele continua. Isso é a porta própria para quem já te conhece comprar direto.</p></details>
     <details><summary>Você promete venda ou lucro?</summary><p>Não. Prometo canal próprio funcionando, presença toda semana e relatório honesto — inclusive zero — para você decidir com número real.</p></details>
     <details><summary>E tráfego pago?</summary><p>Preparo público, criativo e página. A campanha roda na sua conta, com sua verba e sua aprovação. Verba não está incluída.</p></details>
     <details><summary>Posso cancelar?</summary><p>Sim, sem multa após o mês pago. Sem fidelidade escondida.</p></details>
+  
+    <details><summary>Como pago?</summary><p>Combinamos na consultoria, com preço fechado antes de começar.</p></details>
+    <details><summary>Preciso ter site ou Instagram?</summary><p>Não. O canal próprio é o ponto de partida; Instagram entra como vitrine quando fizer sentido.</p></details>
+    <details><summary>Vocês atendem minha cidade?</summary><p>Teresópolis e região primeiro, e cidades médias onde o atendimento remoto funciona bem. Pergunte no WhatsApp.</p></details>
+    <details><summary>Quem responde o cliente no WhatsApp?</summary><p>Sua equipe. O pedido chega pronto e organizado; o atendimento continua sendo da casa.</p></details>
+    <details><summary>Já tenho cardápio digital. Preciso trocar?</summary><p>Não necessariamente. Nosso diferencial é serviço + presença + relatório, não só software. Na consultoria vemos o que aproveitar.</p></details>
   </div>
 
   </div><div class="snap-block reveal"><h2>Comece pela conversa</h2>
   <p class="sub">Por R$50 eu mapeio onde sua loja perde pedido e monto o plano. Se não fizer sentido para o seu negócio, você fica com o mapa e a gente encerra ali.</p>
-  <a class="cta" href="https://wa.me/5521969636218?text=Oi%2C%20Thiago!%20Quero%20a%20consultoria%20de%20R%2450%20para%20montar%20o%20canal%20pr%C3%B3prio%20da%20minha%20loja.">Chamar no WhatsApp</a></div>
+  <a class="cta" data-cta="whatsapp" href="https://wa.me/5521969636218?text=Oi%2C%20Thiago!%20Quero%20a%20consultoria%20de%20R%2450%20para%20montar%20o%20canal%20pr%C3%B3prio%20da%20minha%20loja.">Chamar no WhatsApp</a></div>
 
-  <footer>Loja Própria Online · Teresópolis/RJ · Preços: consultoria R$50, implantação R$400 (lançamento) / R$600, acompanhamento R$197/mês.</footer>
+  <footer>Loja Própria Online · Teresópolis/RJ e cidades médias · Preços: consultoria R$50, implantação R$400 (lançamento) / R$600, acompanhamento R$197/mês.<br>Base de clientes só com consentimento (LGPD), sem venda de lista. Sem vínculo com o iFood. iFood é marca de seu titular.</footer>
 </div>
-<p style='text-align:center;font-size:12px;opacity:.7'>Sem vínculo com o iFood. iFood é marca de seu titular.</p>
 <script>
 (function(){
   var hero=document.getElementById('heroVideo');
@@ -243,6 +311,52 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
     applyHero();
     if(motionOff()){video.pause();video.controls=true;if(rafId!==null)window.cancelAnimationFrame(rafId);rafId=null;}
   });
+})();
+</script>
+
+<script>
+(function(){
+  /* Medição/origem: lê utm_source/origem da URL, marca o texto do WhatsApp e registra clique no CTA.
+     Para GA4: definir window.GA4_ID e carregar gtag — nenhum ID inventado nesta prévia. */
+  var params=new URLSearchParams(location.search);
+  var origem=params.get('origem')||params.get('utm_source')||'pagina';
+  window.dataLayer=window.dataLayer||[];
+  document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
+    try{var u=new URL(a.href);var t=u.searchParams.get('text')||'';
+      if(t.indexOf('(origem:')===-1)u.searchParams.set('text',t+' (origem: '+origem+')');
+      a.href=u.toString();}catch(e){}
+    a.addEventListener('click',function(){
+      window.dataLayer.push({event:'cta_whatsapp_click',cta:a.getAttribute('data-cta')||'whatsapp',origem:origem});
+      if(window.gtag)gtag('event','cta_whatsapp_click',{cta:a.getAttribute('data-cta')||'whatsapp',origem:origem});
+    });
+  });
+  /* Pizza: só carrega o vídeo ao aproximar da seção (economia de dados no 4G) */
+  var pv=document.getElementById('parallaxVideo');
+  if(pv&&pv.hasAttribute('data-lazy-video')){
+    var load=function(){var s=pv.querySelector('source[data-src]');
+      if(s&&!s.src){s.src=s.getAttribute('data-src');pv.load();}};
+    if('IntersectionObserver' in window){
+      var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){load();io2.disconnect();}},{rootMargin:'600px 0px'});
+      io2.observe(pv);
+    }else load();
+  }
+  /* Calculadora de comissão */
+  var fmt=function(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});};
+  function calc(){
+    var p=parseFloat(document.getElementById('calcPedidos').value)||0;
+    var t=parseFloat(document.getElementById('calcTicket').value)||0;
+    var pct=(parseFloat(document.getElementById('calcPct').value)||0)/100;
+    var mes=p*t*pct;
+    document.getElementById('calcMes').textContent=fmt(mes);
+    document.getElementById('calcAno').textContent=fmt(mes*12);
+    var porPedido=t*pct;
+    document.getElementById('calcDiretos').textContent=porPedido>0
+      ? 'Se '+Math.ceil(197/porPedido)+' pedidos por mês vierem direto pelo seu canal em vez do marketplace, a comissão evitada nesses pedidos cobre os R$197 do acompanhamento.'
+      : 'Informe ticket e comissão para ver quantos pedidos diretos cobrem os R$197.';
+  }
+  ['calcPedidos','calcTicket','calcPct'].forEach(function(id){
+    document.getElementById(id).addEventListener('input',calc);});
+  calc();
 })();
 </script>
 </body>
