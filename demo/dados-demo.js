@@ -11,7 +11,7 @@ window.LOJA_DEMO={
     "cor_primaria": "#14532d",
     "cor_destaque": "#ea580c",
     "fundo": "#fff7ed",
-    "logo_texto": "SP"
+    "logo": "imagens/logo-sabor-da-praca.webp"
   },
   "operacao": {
     "entrega": true,
@@ -36,8 +36,8 @@ window.LOJA_DEMO={
     {
       "id": "p1",
       "categoria": "Pratos do dia",
-      "nome": "Filé de frango grelhado",
-      "descricao": "Arroz branco, feijão, legumes salteados e salada fresca.",
+      "nome": "Frango grelhado com arroz e legumes",
+      "descricao": "Filé de frango grelhado, arroz branco e legumes salteados.",
       "preco": 29.9,
       "ativo": true,
       "destaque": true,
@@ -55,6 +55,18 @@ window.LOJA_DEMO={
       "destaque": true,
       "imagem": "imagens/frango-parmegiana.webp",
       "tempo": "35-50 min",
+      "serve": "1 pessoa"
+    },
+    {
+      "id": "p9",
+      "categoria": "Pratos do dia",
+      "nome": "Carne moída com purê",
+      "descricao": "Carne moída temperada, purê de batata cremoso e arroz branco.",
+      "preco": 31.9,
+      "ativo": true,
+      "destaque": true,
+      "imagem": "imagens/carne-moida-pure.webp",
+      "tempo": "30-45 min",
       "serve": "1 pessoa"
     },
     {
@@ -108,7 +120,7 @@ window.LOJA_DEMO={
     {
       "id": "p4",
       "categoria": "Bebidas",
-      "nome": "Suco natural de laranja 500 ml",
+      "nome": "Suco natural 500 ml",
       "descricao": "Feito na hora, sem conservantes. Sabores do dia no WhatsApp.",
       "preco": 12.0,
       "ativo": true,
