@@ -78,7 +78,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:v
   </div>
 
   <section class="parallax-food" data-parallax aria-label="Cliente que já conhece sua loja comprando direto">
-    <video class="parallax-food-img" id="parallaxVideo" autoplay muted loop playsinline preload="metadata" poster="assets/pizza-queijo.jpg" aria-label="Vídeo realista de pizza de queijo com fatia levantada e queijo esticando">
+    <video class="parallax-food-img" id="parallaxVideo" muted playsinline preload="auto" disablepictureinpicture poster="assets/pizza-queijo.jpg" aria-label="Vídeo realista de pizza de queijo com fatia levantada e queijo esticando">
       <source src="assets/media-generation-pizza-animacao-sem-propaganda-0-5f9f8755-ff4b-4b06-a446-d2eaa4212abf.mp4" type="video/mp4">
       <img src="assets/pizza-queijo.jpg" alt="Pizza de queijo com fatia levantada e queijo esticando" loading="lazy" decoding="async">
     </video>
@@ -119,44 +119,66 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:v
 <p style='text-align:center;font-size:12px;opacity:.7'>Sem vínculo com o iFood. iFood é marca de seu titular.</p>
 <script>
 (function(){
-  var videos=[document.getElementById('heroVideo'),document.getElementById('parallaxVideo')].filter(Boolean);
-  if(!videos.length)return;
+  var hero=document.getElementById('heroVideo');
+  var section=document.querySelector('[data-parallax]');
+  var video=document.getElementById('parallaxVideo');
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
   var saveData=navigator.connection&&navigator.connection.saveData;
-  function applyMotionPreference(){
-    if(reduce.matches||saveData){
-      videos.forEach(function(v){
-        v.removeAttribute('autoplay');
-        v.pause();
-        v.preload='none';
-        v.controls=true;
-      });
-    }
+  function motionOff(){return reduce.matches||saveData;}
+  function applyHero(){
+    if(!hero)return;
+    if(motionOff()){hero.removeAttribute('autoplay');hero.pause();hero.preload='none';hero.controls=true;}
   }
-  applyMotionPreference();
-  if(reduce.addEventListener)reduce.addEventListener('change',applyMotionPreference);
-
-  var section=document.querySelector('[data-parallax]');
-  if(!section||reduce.matches||saveData||!('IntersectionObserver' in window))return;
-  var ticking=false, visible=false;
-  function updateParallax(){
-    ticking=false;
-    if(!visible)return;
+  applyHero();
+  if(!section||!video)return;
+  video.pause();
+  if(motionOff()){
+    video.removeAttribute('autoplay');video.preload='none';video.controls=true;
+    if(reduce.addEventListener)reduce.addEventListener('change',function(){applyHero();if(motionOff()){video.pause();video.controls=true;}});
+    return;
+  }
+  var visible=false,rafId=null,targetTime=0,shownTime=0,duration=0;
+  function progress(){
     var rect=section.getBoundingClientRect();
-    var progress=(window.innerHeight-rect.top)/(window.innerHeight+rect.height);
-    progress=Math.max(0,Math.min(1,progress));
-    var distance=Math.min(110,rect.height*.16);
-    section.style.setProperty('--parallax-y',((progress-.5)*distance).toFixed(1)+'px');
+    var total=window.innerHeight+rect.height;
+    return Math.max(0,Math.min(1,(window.innerHeight-rect.top)/total));
   }
-  function requestParallax(){
-    if(!ticking){ticking=true;window.requestAnimationFrame(updateParallax);}
+  function frame(){
+    rafId=null;
+    if(!visible||!duration)return;
+    var p=progress();
+    section.style.setProperty('--parallax-y',((p-.5)*Math.min(110,section.offsetHeight*.16)).toFixed(1)+'px');
+    targetTime=p*Math.max(0,duration-.05);
+    shownTime+=(targetTime-shownTime)*.18;
+    if(Math.abs(targetTime-shownTime)<.01)shownTime=targetTime;
+    if(!video.seeking&&Math.abs(video.currentTime-shownTime)>.03){
+      try{video.currentTime=shownTime;}catch(e){}
+    }
+    if(Math.abs(targetTime-shownTime)>.01)rafId=window.requestAnimationFrame(frame);
   }
-  new IntersectionObserver(function(entries){
-    visible=entries[0].isIntersecting;
-    if(visible)requestParallax();
-  },{rootMargin:'15% 0px'}).observe(section);
-  window.addEventListener('scroll',requestParallax,{passive:true});
-  window.addEventListener('resize',requestParallax,{passive:true});
+  function request(){if(visible&&duration&&rafId===null)rafId=window.requestAnimationFrame(frame);}
+  function ready(){
+    duration=video.duration||0;
+    video.pause();
+    shownTime=progress()*Math.max(0,duration-.05);
+    try{video.currentTime=shownTime;}catch(e){}
+    request();
+  }
+  if(video.readyState>=1)ready();else video.addEventListener('loadedmetadata',ready,{once:true});
+  video.addEventListener('play',function(){video.pause();});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      visible=entries[0].isIntersecting;
+      if(visible)request();
+      else if(rafId!==null){window.cancelAnimationFrame(rafId);rafId=null;}
+    },{rootMargin:'20% 0px'}).observe(section);
+  }else{visible=true;request();}
+  window.addEventListener('scroll',request,{passive:true});
+  window.addEventListener('resize',request,{passive:true});
+  if(reduce.addEventListener)reduce.addEventListener('change',function(){
+    applyHero();
+    if(motionOff()){video.pause();video.controls=true;if(rafId!==null)window.cancelAnimationFrame(rafId);rafId=null;}
+  });
 })();
 </script>
 </body>
