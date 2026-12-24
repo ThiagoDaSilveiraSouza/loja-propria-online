@@ -66,9 +66,27 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:v
 .parallax-chips span{background:rgba(23,19,16,.72);border:1px solid rgba(255,232,179,.45);border-radius:999px;padding:10px 16px;font-weight:800;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .scroll-cue{margin-top:30px;color:var(--butter);font-size:14px!important;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
 @media(max-width:820px){.parallax-food{height:260svh}.parallax-sticky{min-height:520px;padding:64px 18px 42px;align-items:flex-end}.parallax-food-img{object-position:center 38%}.parallax-sticky::after{background:linear-gradient(0deg,rgba(23,19,16,.80) 0%,rgba(23,19,16,.40) 52%,rgba(23,19,16,.03) 82%)}.parallax-food h2{font-size:clamp(38px,11vw,54px)}.parallax-food-content{transform-origin:left bottom}}
+
+/* Navegação suave: snap só como proximidade nos blocos curtos, nunca mandatory (não prende o scroll mobile nem a seção longa da pizza) */
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(min-width:821px){html{scroll-snap-type:y proximity}.hero-full,.snap-block{scroll-snap-align:start}}
+/* Pontes de gradiente entre containers para a troca não ser corte seco */
+.hero-full::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18vh;z-index:1;pointer-events:none;background:linear-gradient(0deg,var(--bg),transparent)}
+.hero-content{position:relative;z-index:2}
+.parallax-sticky::before{content:"";position:absolute;left:0;right:0;bottom:0;height:26vh;z-index:2;pointer-events:none;background:linear-gradient(0deg,var(--bg) 0%,transparent 100%);opacity:clamp(0,calc((var(--scrub) - .82) / .18),1)}
+/* Saída da pizza: nos últimos 15% do scrub o palco inteiro esmaece e encolhe leve, entregando para o próximo bloco */
+.parallax-sticky{opacity:calc(1 - clamp(0,calc((var(--scrub) - .85) / .15),1) * .25)}
+.parallax-food-img{transform:scale(calc(1.07 - (var(--scrub) * .07) - clamp(0,calc((var(--scrub) - .85) / .15),1) * .03))}
+/* Reveal suave dos containers ao entrar na tela */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal .card{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,.61,.36,1)}
+.reveal.in .card{opacity:1;transform:none}
+.reveal.in .card:nth-child(2){transition-delay:.08s}.reveal.in .card:nth-child(3){transition-delay:.16s}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;scroll-snap-type:none}.reveal,.reveal .card{opacity:1;transform:none;transition:none}.parallax-sticky{opacity:1}.parallax-sticky::before{display:none}}
 @media(prefers-reduced-motion:reduce){.cta,.card{transition:none}.parallax-food{height:auto}.parallax-sticky{position:relative;height:auto;min-height:82svh}.parallax-food-img,.parallax-food-content{transform:none;will-change:auto}.parallax-food-content,.parallax-food-content>*{opacity:1}}
 </style>
-<noscript><style>.parallax-food{height:auto}.parallax-sticky{position:relative;height:auto;min-height:82svh}.parallax-food-content,.parallax-food-content>*{opacity:1;transform:none}</style></noscript>
+<noscript><style>.reveal,.reveal .card{opacity:1;transform:none}.parallax-food{height:auto}.parallax-sticky{position:relative;height:auto;min-height:82svh}.parallax-food-content,.parallax-food-content>*{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 <header class="site-header">
@@ -99,12 +117,12 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:v
   </div>
 </section>
 <div class="wrap">
-  <h2>O problema</h2>
+  <div class="snap-block reveal"><h2>O problema</h2>
   <div class="grid">
     <div class="card"><h3>Comissão no cliente fiel</h3><p>Quem já conhece sua loja volta pelo marketplace — e cada pedido paga taxa para te achar de novo.</p></div>
     <div class="card"><h3>Sem porta própria</h3><p>Instagram sem cardápio claro, pedido manual confuso e nenhuma base de clientes sua.</p></div>
     <div class="card"><h3>Sem tempo para postar</h3><p>Presença some nas semanas corridas e o Google fica desatualizado.</p></div>
-  </div>
+  </div></div>
 
   <section class="parallax-food" data-parallax aria-label="Cliente que já conhece sua loja comprando direto">
    <div class="parallax-sticky">
@@ -126,15 +144,15 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:v
    </div>
   </section>
 
-  <h2 id="como-funciona">Como funciona</h2>
+  <div class="snap-block reveal"><h2 id="como-funciona">Como funciona</h2>
   <div class="grid">
     <div class="card"><h3>1 · Consultoria</h3><p class="price">R$50</p><ul><li>45 min de diagnóstico</li><li>Onde vaza pedido e comissão</li><li>3 estratégias priorizadas, preço fechado</li></ul></div>
     <div class="card"><h3>2 · Implantação</h3><p class="price">R$400</p><p class="note">lançamento · valor cheio R$600</p><ul><li>Cardápio/site próprio com pedido no WhatsApp</li><li>Painel do dono e Muse configurado para o negócio</li><li>Google atualizado, QR/link e treinamento</li></ul></div>
     <div class="card"><h3>3 · Acompanhamento</h3><p class="price">R$197/mês</p><ul><li>3 postagens/semana prontas para sua aprovação</li><li>Ajustes no canal próprio e calendário semanal</li><li>Relatório mensal com números reais</li></ul></div>
   </div>
-  <p class="note">Sua parte: aprovar postagem e mandar foto do celular, uns 15 minutos por semana. Estrutura, contas e base de clientes ficam no seu nome.</p>
+  </div><p class="note reveal">Sua parte: aprovar postagem e mandar foto do celular, uns 15 minutos por semana. Estrutura, contas e base de clientes ficam no seu nome.</p>
 
-  <h2>Perguntas diretas</h2>
+  <div class="snap-block reveal"><h2>Perguntas diretas</h2>
   <div class="faq">
     <details><summary>Preciso sair do iFood?</summary><p>Não. Ele continua. Isso é a porta própria para quem já te conhece comprar direto.</p></details>
     <details><summary>Você promete venda ou lucro?</summary><p>Não. Prometo canal próprio funcionando, presença toda semana e relatório honesto — inclusive zero — para você decidir com número real.</p></details>
@@ -142,9 +160,9 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:v
     <details><summary>Posso cancelar?</summary><p>Sim, sem multa após o mês pago. Sem fidelidade escondida.</p></details>
   </div>
 
-  <h2>Comece pela conversa</h2>
+  </div><div class="snap-block reveal"><h2>Comece pela conversa</h2>
   <p class="sub">Por R$50 eu mapeio onde sua loja perde pedido e monto o plano. Se não fizer sentido para o seu negócio, você fica com o mapa e a gente encerra ali.</p>
-  <a class="cta" href="https://wa.me/5521969636218?text=Oi%2C%20Thiago!%20Quero%20a%20consultoria%20de%20R%2450%20para%20montar%20o%20canal%20pr%C3%B3prio%20da%20minha%20loja.">Chamar no WhatsApp</a>
+  <a class="cta" href="https://wa.me/5521969636218?text=Oi%2C%20Thiago!%20Quero%20a%20consultoria%20de%20R%2450%20para%20montar%20o%20canal%20pr%C3%B3prio%20da%20minha%20loja.">Chamar no WhatsApp</a></div>
 
   <footer>Loja Própria Online · Teresópolis/RJ · Preços: consultoria R$50, implantação R$400 (lançamento) / R$600, acompanhamento R$197/mês.</footer>
 </div>
@@ -162,6 +180,11 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;color:v
     if(motionOff()){hero.removeAttribute('autoplay');hero.pause();hero.preload='none';hero.controls=true;}
   }
   applyHero();
+
+  /* Reveal dos containers: entra suave uma vez, sem prender o scroll */
+  var reveals=document.querySelectorAll('.reveal');
+  if(motionOff()||!('IntersectionObserver' in window)){reveals.forEach(function(el){el.classList.add('in');});}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});reveals.forEach(function(el){io.observe(el);});}
   if(!section||!video)return;
   video.pause();
   if(motionOff()){
