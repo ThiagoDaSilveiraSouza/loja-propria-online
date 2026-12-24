@@ -100,18 +100,38 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;scroll-snap-type:none}.reveal,.reveal .card{opacity:1;transform:none;transition:none}.parallax-sticky{opacity:1}.parallax-sticky::before{display:none}}
 @media(prefers-reduced-motion:reduce){.cta,.card{transition:none}.parallax-food{height:auto}.parallax-sticky{position:relative;height:auto;min-height:82svh}.parallax-food-img,.parallax-food-content{transform:none;will-change:auto}.parallax-food-content,.parallax-food-content>*{opacity:1}}
 
-.demo-frame{width:100%;height:640px;border:1px solid var(--line);border-radius:18px;background:#fff}
+button.cta{font:inherit;cursor:pointer;border:0}
+button.cta.alt{border:1px solid var(--line)}
+.demo-chamada{background:linear-gradient(150deg,#14532d,#0d3b1f);border:1px solid #1f6b3d;border-radius:22px;padding:28px;margin-top:22px;min-width:0}
+.demo-chamada h3{margin:0 0 8px;font-size:24px}
+.demo-chamada p{color:#e7f3e4;max-width:640px;margin:0}
+.demo-passos{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 4px}
+.demo-passos span{background:rgba(255,247,234,.12);border:1px solid rgba(255,247,234,.4);border-radius:999px;padding:9px 15px;font-weight:800}
+.demo-acoes{display:flex;flex-wrap:wrap;gap:4px 12px}
+.demo-acoes .cta{margin-top:18px}
+body.demo-aberta{overflow:hidden}
+.demo-overlay{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column}
+.demo-overlay[hidden]{display:none}
+.demo-overlay-barra{flex:none;display:flex;align-items:center;gap:12px;padding:10px 14px calc(10px);background:rgba(23,19,16,.97);border-bottom:1px solid var(--line)}
+.demo-overlay-barra strong{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo-voltar{flex:none;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:11px 18px;font:inherit;font-weight:900;cursor:pointer}
+.demo-voltar:hover{border-color:var(--accent)}
+.demo-consultoria{flex:none;background:var(--accent);color:#171310;border-radius:999px;padding:11px 18px;font-weight:900;text-decoration:none;white-space:nowrap}
+.demo-overlay iframe{flex:1;width:100%;min-height:0;border:0;background:#fff7ed}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:16px}
+img,video{max-width:100%}
+@media(max-width:560px){.demo-overlay-barra{gap:8px;padding:8px 10px}.demo-overlay-barra strong{font-size:14px}.demo-voltar,.demo-consultoria{padding:10px 13px;font-size:14px}.demo-chamada{padding:20px}.demo-acoes .cta{flex:1;text-align:center;margin-right:0}}
 .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px}
 .calc label{font-weight:800;display:block}
 .calc input{width:100%;margin-top:8px;padding:14px;border-radius:12px;border:1px solid var(--line);background:#171310;color:var(--ink);font-size:18px}
 .calc-out{background:var(--card);border:1px solid var(--accent);border-radius:18px;padding:22px;margin-top:16px}
 .calc-out strong{color:var(--accent);font-size:26px}
-table.compare{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden}
+table.compare{width:100%;min-width:560px;border-collapse:collapse;background:var(--card)}
 table.compare th,table.compare td{padding:14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 table.compare th{color:var(--butter)}
 .chips{display:flex;flex-wrap:wrap;gap:10px}.chips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;font-weight:700}
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-@media(max-width:640px){.demo-frame{height:560px}table.compare th,table.compare td{padding:10px;font-size:14px}}
+@media(max-width:640px){table.compare th,table.compare td{padding:10px;font-size:14px}}
 </style>
 <noscript><style>.reveal,.reveal .card{opacity:1;transform:none}.parallax-food{height:auto}.parallax-sticky{position:relative;height:auto;min-height:82svh}.parallax-food-content,.parallax-food-content>*{opacity:1;transform:none}</style></noscript>
 </head>
@@ -137,6 +157,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
     <p class="sub">Você não precisa sair do marketplace. Precisa de uma porta própria para o cliente que já te conhece comprar direto: cardápio com pedido no WhatsApp, presença toda semana e relatório de números reais.</p>
     <a class="cta" data-cta="whatsapp" href="https://wa.me/5521969636218?text=Oi%2C%20Thiago!%20Quero%20a%20consultoria%20de%20R%2450%20para%20montar%20o%20canal%20pr%C3%B3prio%20da%20minha%20loja.">Quero a consultoria de R$50</a>
     <a class="cta alt" href="#como-funciona">Como funciona</a>
+    <button type="button" class="cta alt" data-abrir-demo="loja">Ver demonstração</button>
     <p class="note">45 minutos, mapa do seu negócio e 3 estratégias priorizadas. Se fechar a implantação em 7 dias, os R$50 abatem.</p>
     <p class="hero-caption">Seu pedido, direto na sua loja.</p>
     <p class="scroll-hint">Role para ver como funciona ↓</p>
@@ -181,11 +202,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   </div><p class="note reveal">Sua parte: aprovar postagem e mandar foto do celular, uns 15 minutos por semana. Estrutura, contas e base de clientes ficam no seu nome.</p>
 
   
-  <div class="snap-block reveal"><h2>Veja como fica</h2>
+  <div class="snap-block reveal" id="demonstracao"><h2>Veja como fica</h2>
   <p class="sub">Demonstração com <strong>marca fictícia “Sabor da Praça”</strong> — produtos e preços ilustrativos. É o mesmo modelo que adaptamos para a sua loja: cardápio, sacola e pedido pronto no WhatsApp.</p>
-  <iframe class="demo-frame" title="Demonstração Sabor da Praça" src="demo/index.html" loading="lazy"></iframe>
-  <p><a class="cta alt" href="demo/index.html" target="_blank" rel="noopener">Abrir demonstração</a>
-  <a class="cta alt" href="demo/admin.html" target="_blank" rel="noopener">Ver painel do dono (demo)</a></p></div>
+  <div class="demo-chamada">
+    <h3>Teste como seu cliente compraria</h3>
+    <p>A demonstração abre em tela cheia, por cima desta página. Monte um pedido de verdade na sacola e veja a mensagem pronta do WhatsApp — simulada na tela, sem enviar nada. Volte quando quiser pelo botão Voltar.</p>
+    <div class="demo-passos" aria-label="Como funciona a demonstração">
+      <span>1 · Escolha no cardápio</span><span>2 · Monte a sacola</span><span>3 · Veja a mensagem do pedido</span>
+    </div>
+    <div class="demo-acoes">
+      <button type="button" class="cta" data-abrir-demo="loja">Abrir demonstração completa</button>
+      <button type="button" class="cta alt" data-abrir-demo="admin">Ver painel do dono (demo)</button>
+    </div>
+  </div></div>
 
   <div class="snap-block reveal"><h2>Faça a conta com o seu número</h2>
   <p class="sub">Quanto você paga de comissão para o cliente fiel te achar de novo? Use os números do seu contrato — sem promessa de economia, é só a conta.</p>
@@ -213,11 +242,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   </div></div>
 
   <div class="snap-block reveal"><h2>Comparando sem atacar ninguém</h2>
-  <table class="compare"><tr><th></th><th>Marketplace</th><th>Canal próprio</th><th>Só software de cardápio</th></tr>
+  <div class="table-wrap"><table class="compare"><tr><th></th><th>Marketplace</th><th>Canal próprio</th><th>Só software de cardápio</th></tr>
   <tr><td>Comissão por pedido</td><td>Sim, pelo contrato</td><td>Sem nossa comissão</td><td>Mensalidade do software</td></tr>
   <tr><td>Base de clientes</td><td>Da plataforma</td><td>Sua, com consentimento</td><td>Depende do plano</td></tr>
   <tr><td>Presença semanal</td><td>—</td><td>3 posts/semana</td><td>Você faz</td></tr>
-  <tr><td>Relatório e leitura</td><td>Painel da plataforma</td><td>Mensal, números reais</td><td>Painel do software</td></tr></table></div>
+  <tr><td>Relatório e leitura</td><td>Painel da plataforma</td><td>Mensal, números reais</td><td>Painel do software</td></tr></table></div></div>
 
   <div class="snap-block reveal"><h2>Perguntas diretas</h2>
   <div class="faq">
@@ -357,6 +386,70 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   ['calcPedidos','calcTicket','calcPct'].forEach(function(id){
     document.getElementById(id).addEventListener('input',calc);});
   calc();
+})();
+</script>
+
+<div class="demo-overlay" id="demoOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="demoOverlayTitulo">
+  <div class="demo-overlay-barra">
+    <button type="button" class="demo-voltar" id="demoVoltar">← Voltar</button>
+    <strong id="demoOverlayTitulo">Demonstração — Sabor da Praça</strong>
+    <a class="demo-consultoria" data-cta="demo-overlay" href="https://wa.me/5521969636218?text=Oi%2C%20Thiago!%20Quero%20a%20consultoria%20de%20R%2450%20para%20montar%20o%20canal%20pr%C3%B3prio%20da%20minha%20loja." target="_blank" rel="noopener">Consultoria R$50</a>
+  </div>
+  <iframe id="demoFrame" title="Demonstração Sabor da Praça"></iframe>
+</div>
+<script>
+(function(){
+  /* Demonstração em overlay sobre a página: abre em tela cheia sem sair da landing,
+     com Voltar e consultoria sempre visíveis. O botão Voltar de dentro da demo
+     pede o fechamento por postMessage. Na cópia embutida do Painel de acessos,
+     o conteúdo da demo vem em <script type="text/plain"> e entra via srcdoc. */
+  var overlay=document.getElementById('demoOverlay');
+  var frame=document.getElementById('demoFrame');
+  var titulo=document.getElementById('demoOverlayTitulo');
+  var voltar=document.getElementById('demoVoltar');
+  var embutida=window.parent!==window;
+  var ultimoFoco=null, aberto=false, empurrouHistorico=false;
+  function abrir(tipo,origem){
+    ultimoFoco=origem||document.activeElement;
+    titulo.textContent=tipo==='admin'?'Painel do dono (demo) — Sabor da Praça':'Demonstração — Sabor da Praça';
+    frame.title=titulo.textContent;
+    var tpl=document.getElementById('demo-srcdoc-'+tipo);
+    frame.removeAttribute('src');frame.removeAttribute('srcdoc');
+    if(tpl&&tpl.textContent.trim()){
+      frame.srcdoc=tpl.textContent.replace(/<\\\/script/gi,'</'+'script');
+    }else{
+      frame.src=(tipo==='admin'?'demo/admin.html':'demo/index.html')+'?embed=1';
+    }
+    overlay.hidden=false;aberto=true;
+    document.body.classList.add('demo-aberta');
+    if(!embutida&&!empurrouHistorico){
+      try{history.pushState({demoAberta:tipo},'','#demonstracao');empurrouHistorico=true;}catch(e){}
+    }
+    voltar.focus();
+  }
+  function fechar(){
+    if(!aberto)return;
+    aberto=false;empurrouHistorico=false;
+    overlay.hidden=true;
+    document.body.classList.remove('demo-aberta');
+    frame.removeAttribute('srcdoc');frame.src='about:blank';
+    if(ultimoFoco&&ultimoFoco.focus)ultimoFoco.focus();
+  }
+  function pedirFechar(){
+    if(empurrouHistorico){history.back();}
+    else fechar();
+  }
+  document.querySelectorAll('[data-abrir-demo]').forEach(function(btn){
+    btn.addEventListener('click',function(){abrir(btn.getAttribute('data-abrir-demo'),btn);});
+  });
+  voltar.addEventListener('click',pedirFechar);
+  document.addEventListener('keydown',function(e){
+    if(aberto&&e.key==='Escape')pedirFechar();
+  });
+  window.addEventListener('popstate',function(){if(aberto)fechar();});
+  window.addEventListener('message',function(e){
+    if(e.data&&e.data.type==='loja-propria:fechar-demo')pedirFechar();
+  });
 })();
 </script>
 </body>
