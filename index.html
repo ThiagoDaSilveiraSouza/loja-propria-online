@@ -135,6 +135,17 @@ table.compare th,table.compare td{padding:14px;border-bottom:1px solid var(--lin
 table.compare th{color:var(--butter)}
 .chips{display:flex;flex-wrap:wrap;gap:10px}.chips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;font-weight:700}
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* Serviço de imagens profissionais a partir das fotos do cliente */
+.fotos-antes-depois{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card);--revela:55%}
+.fotos-antes-depois img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.fotos-antes{filter:saturate(.5) brightness(.78) contrast(.92)}
+.fotos-depois{position:absolute;inset:0;height:100%;clip-path:inset(0 0 0 var(--revela))}
+.fotos-linha{position:absolute;top:0;bottom:0;left:var(--revela);width:3px;background:var(--accent);transform:translateX(-50%);pointer-events:none}
+.fotos-rotulo{position:absolute;top:14px;background:rgba(23,19,16,.82);border:1px solid rgba(255,232,179,.5);border-radius:999px;padding:7px 13px;font-weight:900;font-size:14px;pointer-events:none}
+.fotos-rotulo.antes{left:14px}.fotos-rotulo.depois{right:14px;color:var(--accent)}
+.fotos-slider{width:100%;accent-color:var(--accent);height:36px;cursor:pointer}
+.fotos-preco-destaque{border-color:var(--accent)}
 @media(max-width:640px){table.compare th,table.compare td{padding:10px;font-size:14px}}
 </style>
 <noscript><style>.reveal,.reveal .card{opacity:1;transform:none}.parallax-food{height:auto}.parallax-sticky{position:relative;height:auto;min-height:82svh}.parallax-food-content,.parallax-food-content>*{opacity:1;transform:none}</style></noscript>
@@ -220,6 +231,28 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
     </div>
   </div></div>
 
+
+  <div class="snap-block reveal" id="fotos-profissionais"><h2>Suas fotos, com cara profissional</h2>
+  <p class="sub">Você manda as fotos reais dos seus pratos, do celular mesmo. Eu padronizo luz, fundo e enquadramento com IA e devolvo imagens prontas para cardápio, feed e story — <strong>sem inventar ingrediente, porção ou embalagem</strong>: o que aparece é o que chega ao cliente.</p>
+  <figure class="fotos-antes-depois" style="margin:22px 0 6px">
+    <img class="fotos-antes" src="demo/imagens/frango-grelhado.webp" alt="Exemplo ilustrativo: prato da demonstração com luz fraca e cor apagada, simulando foto comum de celular" loading="lazy" decoding="async">
+    <img class="fotos-depois" src="demo/imagens/frango-grelhado.webp" alt="Exemplo ilustrativo: mesmo prato da demonstração com apresentação profissional, luz e cor padronizadas" loading="lazy" decoding="async">
+    <span class="fotos-linha" aria-hidden="true"></span>
+    <span class="fotos-rotulo antes">Foto comum</span>
+    <span class="fotos-rotulo depois">Apresentação profissional</span>
+  </figure>
+  <label class="note" for="fotosRevela">Arraste para comparar antes e depois</label>
+  <input class="fotos-slider" id="fotosRevela" type="range" min="0" max="100" value="55" aria-label="Comparar antes e depois da imagem">
+  <p class="note"><strong>Exemplo ilustrativo e honesto:</strong> é a mesma imagem da demonstração “Sabor da Praça” (marca fictícia), com o “antes” simulado por tratamento de luz e cor. Não é foto de cliente nem promessa de resultado. No seu pacote, partimos das suas fotos reais; onde a plataforma exigir, a descrição avisa que a imagem é ilustrativa.</p>
+  <div class="grid">
+    <div class="card"><h3>10 imagens · avulso</h3><p class="price">R$197</p><ul><li>2 variações por prato para você escolher 1 final</li><li>Luz, fundo e enquadramento padronizados</li><li>Formatos cardápio, feed e story/banner</li><li>1 rodada de ajustes incluída</li></ul></div>
+    <div class="card fotos-preco-destaque"><h3>10 imagens · cliente Loja Própria</h3><p class="price">R$147</p><p class="note">adicional para quem fecha implantação ou acompanhamento</p><ul><li>Mesma entrega do pacote avulso</li><li>Imagens já entram no seu canal próprio</li><li>1 rodada de ajustes incluída</li></ul></div>
+    <div class="card"><h3>Outros tamanhos</h3><ul><li>5 imagens: <strong>R$97</strong></li><li>20 imagens: <strong>R$347</strong></li><li>Imagem extra: R$25 · rodada extra de revisão: R$47</li><li>Urgência em 24h: +50%, se a agenda permitir</li></ul></div>
+  </div>
+  <p class="note">Prazo padrão: 3 dias úteis depois de receber fotos utilizáveis. Pagamento: 50% no início e 50% na entrega. Se a foto estiver ruim demais para aproveitar, eu te passo um roteiro simples para refazer antes de gerar — sem promessa de milagre.</p>
+  <a class="cta" data-cta="fotos" href="https://wa.me/5521969636218?text=Oi%2C%20Thiago!%20Quero%20o%20pacote%20de%2010%20imagens%20profissionais%20a%20partir%20das%20fotos%20da%20minha%20loja.">Quero o pacote de imagens</a>
+  </div>
+
   <div class="snap-block reveal"><h2>Faça a conta com o seu número</h2>
   <p class="sub">Quanto você paga de comissão para o cliente fiel te achar de novo? Use os números do seu contrato — sem promessa de economia, é só a conta.</p>
   <div class="calc">
@@ -241,7 +274,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   <div class="snap-block reveal"><h2>O que entra nos R$197/mês</h2>
   <div class="grid">
     <div class="card"><h3>Entra</h3><ul><li>3 postagens/semana para aprovação</li><li>Calendário da semana seguinte</li><li>Até 2 ajustes no canal próprio</li><li>Relatório mensal de 1 página + reunião de 30 min</li><li>Suporte em horário comercial</li></ul></div>
-    <div class="card"><h3>Não entra</h3><ul><li>Verba de anúncio e taxas de plataforma/entrega</li><li>Atendimento ao seu cliente final</li><li>Foto/vídeo presencial</li><li>Promessa de venda, lucro ou posição no Google</li></ul></div>
+    <div class="card"><h3>Não entra</h3><ul><li>Verba de anúncio e taxas de plataforma/entrega</li><li>Atendimento ao seu cliente final</li><li>Sessão presencial de foto/vídeo (o pacote de imagens a partir das suas fotos é à parte, acima)</li><li>Promessa de venda, lucro ou posição no Google</li></ul></div>
     <div class="card"><h3>Implantação</h3><ul><li>Consultoria e coleta do cardápio/fotos</li><li>Canal próprio no ar com QR/link</li><li>Treinamento rápido do painel</li><li>Primeiro calendário de postagens</li></ul></div>
   </div></div>
 
@@ -263,6 +296,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
     <details><summary>Preciso ter site ou Instagram?</summary><p>Não. O canal próprio é o ponto de partida; Instagram entra como vitrine quando fizer sentido.</p></details>
     <details><summary>Vocês atendem minha cidade?</summary><p>Teresópolis e região primeiro, e cidades médias onde o atendimento remoto funciona bem. Pergunte no WhatsApp.</p></details>
     <details><summary>Quem responde o cliente no WhatsApp?</summary><p>Sua equipe. O pedido chega pronto e organizado; o atendimento continua sendo da casa.</p></details>
+    <details><summary>As fotos com IA não enganam o cliente?</summary><p>Não devem enganar. Partimos da sua foto real e melhoramos luz, fundo e enquadramento, sem inventar ingrediente, porção ou embalagem. Onde a plataforma exigir, a descrição avisa que a imagem é ilustrativa.</p></details>
     <details><summary>Já tenho cardápio digital. Preciso trocar?</summary><p>Não necessariamente. Nosso diferencial é serviço + presença + relatório, não só software. Na consultoria vemos o que aproveitar.</p></details>
   </div>
 
@@ -270,7 +304,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   <p class="sub">Por R$50 eu mapeio onde sua loja perde pedido e monto o plano. Se não fizer sentido para o seu negócio, você fica com o mapa e a gente encerra ali.</p>
   <a class="cta" data-cta="whatsapp" href="https://wa.me/5521969636218?text=Oi%2C%20Thiago!%20Quero%20a%20consultoria%20de%20R%2450%20para%20montar%20o%20canal%20pr%C3%B3prio%20da%20minha%20loja.">Chamar no WhatsApp</a></div>
 
-  <footer>Loja Própria Online · Teresópolis/RJ e cidades médias · Preços: consultoria R$50, implantação R$400 (lançamento) / R$600, acompanhamento R$197/mês.<br>Base de clientes só com consentimento (LGPD), sem venda de lista. Sem vínculo com o iFood. iFood é marca de seu titular.</footer>
+  <footer>Loja Própria Online · Teresópolis/RJ e cidades médias · Preços: consultoria R$50, implantação R$400 (lançamento) / R$600, acompanhamento R$197/mês, pacote de 10 imagens R$197 (R$147 para cliente).<br>Base de clientes só com consentimento (LGPD), sem venda de lista. Sem vínculo com o iFood. iFood é marca de seu titular.</footer>
 </div>
 <script>
 (function(){
@@ -462,6 +496,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
     if(e.data&&e.data.type==='loja-propria:fechar-demo')pedirFechar();
   });
 })();
+</script>
+<script>
+(function(){var r=document.getElementById('fotosRevela');if(!r)return;var box=r.parentElement.querySelector('.fotos-antes-depois');function upd(){box.style.setProperty('--revela',r.value+'%');}r.addEventListener('input',upd);upd();})();
 </script>
 </body>
 </html>
