@@ -4,37 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sabor da Praça — demonstração Loja Própria Online</title>
-<meta name="description" content="Demonstração com marca fictícia: cardápio próprio, sacola e pedido montado para o WhatsApp. Nenhum pedido real é enviado.">
+<meta name="description" content="Demonstração com marca fictícia: cardápio próprio com fotos, sacola e pedido montado para o WhatsApp. Nenhum pedido real é enviado.">
 <style>
 :root{--primaria:#14532d;--destaque:#ea580c;--fundo:#fff7ed;--ink:#1f2937;--muted:#5b6472;--linha:#ead9c2;--zap:#075e54;--zap-claro:#dcf8c6;--dock-h:64px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 html,body{overflow-x:hidden}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--ink);line-height:1.5;padding-bottom:calc(var(--dock-h) + env(safe-area-inset-bottom,0px) + 18px)}
-img,video{max-width:100%}
-.wrap{width:min(980px,100%);margin:0 auto;padding:18px}
-header.loja{background:linear-gradient(150deg,var(--primaria),#0d3b1f);color:#fff;padding:30px 0 24px}
-.badge{display:inline-block;background:var(--destaque);color:#fff;padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px}
-header.loja h1{font-size:clamp(32px,7vw,52px);line-height:1.05;margin:14px 0 8px;overflow-wrap:anywhere}
-header.loja p{margin:6px 0;max-width:640px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--ink);line-height:1.5;padding-bottom:calc(var(--dock-h) + env(safe-area-inset-bottom,0px) + 86px)}
+body.travado{overflow:hidden}
+img,video{max-width:100%;display:block}
+.wrap{width:min(980px,100%);margin:0 auto;padding:0 18px}
+button{font:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--destaque);outline-offset:2px}
+/* Capa + cartão da loja (padrão delivery) */
+.capa{position:relative;height:clamp(170px,32vw,300px);overflow:hidden;background:#0d3b1f}
+.capa img{width:100%;height:100%;object-fit:cover}
+.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,59,31,.25),rgba(13,59,31,.72))}
+.badge{position:absolute;z-index:2;top:16px;left:16px;background:var(--destaque);color:#fff;padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.loja-card{position:relative;z-index:3;width:min(980px,calc(100% - 28px));margin:-58px auto 0;background:#fff;border:1px solid var(--linha);border-radius:22px;padding:20px 22px;box-shadow:0 18px 44px rgba(31,41,55,.14)}
+.loja-topo{display:flex;gap:16px;align-items:center;min-width:0}
+.avatar{flex:none;width:64px;height:64px;border-radius:18px;background:linear-gradient(150deg,var(--primaria),#0d3b1f);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900}
+.loja-card h1{font-size:clamp(26px,5vw,38px);line-height:1.08;margin:0;overflow-wrap:anywhere}
+.loja-card .tag{color:var(--muted);margin:4px 0 0}
+.aberto{color:var(--primaria);font-weight:900}
 .chips-info{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.chips-info span{border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:700}
-.toolbar{position:sticky;top:0;z-index:20;background:rgba(255,247,237,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+.chips-info span{border:1px solid var(--linha);background:var(--fundo);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:700}
+.aviso{color:var(--muted);font-size:14px;margin:14px 0 0}
+/* Busca + categorias fixas no topo ao rolar */
+.toolbar{position:sticky;top:0;z-index:20;background:rgba(255,247,237,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--linha);margin-top:20px}
 .toolbar .wrap{padding-top:12px;padding-bottom:12px}
 .busca{width:100%;padding:14px 16px;border:1px solid var(--linha);border-radius:14px;font-size:16px;background:#fff;color:var(--ink)}
-.categorias{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.categorias{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.categorias::-webkit-scrollbar{display:none}
 .categorias button{flex:none;border:1px solid var(--linha);background:#fff;color:var(--ink);border-radius:999px;padding:9px 15px;font-weight:800;cursor:pointer;font-size:14px}
 .categorias button[aria-pressed="true"]{background:var(--primaria);border-color:var(--primaria);color:#fff}
-h2.secao{font-size:26px;margin:28px 0 6px}
+h2.secao{font-size:24px;margin:28px 0 4px}
 .sub{color:var(--muted);margin:0 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}
-.card{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(31,41,55,.06);display:flex;flex-direction:column;min-width:0}
-.card small{color:var(--destaque);font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:12px}
-.card h3{margin:6px 0;font-size:20px;overflow-wrap:anywhere}
-.card p{color:var(--muted);margin:0 0 14px;flex:1}
-.card .linha-preco{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.price{font-size:24px;font-weight:900;color:var(--primaria)}
-button{font:inherit}
+/* Cards de produto com foto (lista estilo iFood) */
+.lista{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:760px){.lista{grid-template-columns:1fr 1fr}}
+.card{display:flex;gap:16px;background:#fff;border:1px solid var(--linha);border-radius:18px;padding:14px;box-shadow:0 8px 24px rgba(31,41,55,.06);min-width:0;cursor:pointer;text-align:left;width:100%;color:inherit;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(31,41,55,.12)}
+.card .info{flex:1;min-width:0;display:flex;flex-direction:column}
+.card small{color:var(--destaque);font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:11px}
+.card h3{margin:4px 0;font-size:18px;line-height:1.25;overflow-wrap:anywhere}
+.card p{color:var(--muted);margin:0;font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .meta{color:var(--muted);font-size:13px;margin-top:8px}
+.card .linha-preco{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.price{font-size:20px;font-weight:900;color:var(--primaria)}
+.card .foto{flex:none;width:118px;height:118px;border-radius:14px;object-fit:cover;background:#f3e7d3}
+.qtd-badge{background:var(--primaria);color:#fff;border-radius:999px;padding:5px 12px;font-weight:900;font-size:14px}
+.vazio{background:#fff;border:1px dashed var(--linha);border-radius:16px;padding:22px;color:var(--muted)}
 .btn{background:var(--destaque);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:900;cursor:pointer;transition:transform .15s,filter .15s}
 .btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
 .btn.verde{background:var(--primaria)}
@@ -42,70 +62,107 @@ button{font:inherit}
 .stepper{display:inline-flex;align-items:center;gap:4px;background:var(--fundo);border:1px solid var(--linha);border-radius:999px;padding:4px}
 .stepper button{width:38px;height:38px;border-radius:999px;border:0;background:var(--primaria);color:#fff;font-size:20px;font-weight:900;cursor:pointer;line-height:1}
 .stepper strong{min-width:30px;text-align:center}
-.vazio{background:#fff;border:1px dashed var(--linha);border-radius:16px;padding:22px;color:var(--muted)}
-.checkout{background:#fff;border:1px solid var(--linha);border-radius:20px;padding:20px;margin-top:14px;min-width:0}
-.item-sacola{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f3e7d3;flex-wrap:wrap}
-.item-sacola .nome{flex:1;min-width:min(200px,100%)}
-.item-sacola .nome strong{display:block;overflow-wrap:anywhere}
-.item-sacola .nome span{color:var(--muted);font-size:14px}
-.totais{margin:16px 0;display:grid;gap:6px}
+/* Barra flutuante da sacola: só aparece com itens, abre o drawer */
+.sacola-bar{position:fixed;left:50%;transform:translate(-50%,140%);bottom:calc(var(--dock-h) + env(safe-area-inset-bottom,0px) + 12px);z-index:35;width:min(560px,calc(100% - 24px));background:var(--primaria);color:#fff;border:0;border-radius:16px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 18px 40px rgba(13,59,31,.4);transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
+.sacola-bar.visivel{transform:translate(-50%,0)}
+.sacola-bar .n{background:rgba(255,255,255,.22);border-radius:8px;padding:2px 9px}
+/* Véu + drawer da sacola + modal do produto */
+.veu{position:fixed;inset:0;z-index:60;background:rgba(17,24,39,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+.veu.visivel{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:70;background:#fff;display:flex;flex-direction:column;transition:transform .32s cubic-bezier(.25,.9,.3,1);box-shadow:0 -18px 50px rgba(17,24,39,.3)}
+@media(max-width:759px){.drawer{left:0;right:0;bottom:0;max-height:92dvh;border-radius:24px 24px 0 0;transform:translateY(105%)}}
+@media(min-width:760px){.drawer{top:0;right:0;bottom:0;width:min(460px,100%);transform:translateX(105%);box-shadow:-18px 0 50px rgba(17,24,39,.3)}}
+.drawer.aberto{transform:none}
+.drawer-topo{flex:none;display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--linha)}
+.drawer-topo h2{flex:1;margin:0;font-size:20px;min-width:0}
+.fechar{flex:none;width:40px;height:40px;border-radius:999px;border:1px solid var(--linha);background:#fff;font-size:18px;cursor:pointer;font-weight:900}
+.drawer-corpo{flex:1;overflow-y:auto;padding:16px 20px;-webkit-overflow-scrolling:touch}
+.drawer-rodape{flex:none;padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--linha);background:#fff}
+.item-sacola{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f3e7d3}
+.item-sacola img{flex:none;width:56px;height:56px;border-radius:12px;object-fit:cover}
+.item-sacola .nome{flex:1;min-width:0}
+.item-sacola .nome strong{display:block;overflow-wrap:anywhere;line-height:1.3}
+.item-sacola .nome span{color:var(--muted);font-size:13px}
+.item-sacola .obs-item{color:var(--muted);font-size:13px;font-style:italic}
+.totais{margin:16px 0 4px;display:grid;gap:6px}
 .totais div{display:flex;justify-content:space-between;gap:16px}
 .totais .total{font-size:20px;font-weight:900;color:var(--primaria);border-top:1px solid var(--linha);padding-top:10px}
-form.pedido{display:grid;gap:14px;margin-top:18px}
+form.pedido{display:grid;gap:14px;margin-top:8px}
 form.pedido label{font-weight:800;display:block}
 form.pedido input[type="text"],form.pedido textarea,form.pedido select{width:100%;margin-top:7px;padding:13px 14px;border:1px solid var(--linha);border-radius:12px;font:inherit;font-weight:400;background:#fff;color:var(--ink)}
 .segmentado{display:flex;gap:8px;flex-wrap:wrap;margin-top:7px}
-.segmentado label{flex:1;min-width:min(150px,100%);border:1px solid var(--linha);border-radius:12px;padding:12px;text-align:center;cursor:pointer;background:#fff}
+.segmentado label{flex:1;min-width:min(140px,100%);border:1px solid var(--linha);border-radius:12px;padding:12px;text-align:center;cursor:pointer;background:#fff}
 .segmentado input{accent-color:var(--primaria);margin-right:7px}
 .erro{display:none;background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;border-radius:12px;padding:13px 15px;font-weight:700}
 .erro.visivel{display:block}
-.btn-montar{width:100%;padding:17px;font-size:18px;border-radius:14px}
+.btn-montar{width:100%;padding:17px;font-size:17px;border-radius:14px}
 .nota{color:var(--muted);font-size:14px}
-.cart-bar{position:sticky;bottom:calc(var(--dock-h) + env(safe-area-inset-bottom,0px) + 10px);z-index:25;margin-top:22px;background:#111827;color:#fff;border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 14px 34px rgba(17,24,39,.28)}
-.cart-bar .resumo{min-width:min(220px,100%);flex:1}
-.cart-bar .btn{flex:1;min-width:min(240px,100%)}
-.cart-bar .small{font-size:13px;opacity:.85}
-/* Dock flutuante: voltar + consultoria, sempre à mão */
+.passo-titulo{font-weight:900;margin:18px 0 4px;font-size:16px}
+/* Modal do produto (bottom sheet no celular, cartão no desktop) */
+.modal-produto{position:fixed;z-index:70;background:#fff;display:flex;flex-direction:column;overflow:hidden;transition:transform .32s cubic-bezier(.25,.9,.3,1);box-shadow:0 -18px 50px rgba(17,24,39,.3)}
+@media(max-width:759px){.modal-produto{left:0;right:0;bottom:0;max-height:94dvh;border-radius:24px 24px 0 0;transform:translateY(105%)}}
+@media(min-width:760px){.modal-produto{left:50%;top:50%;width:min(560px,calc(100% - 40px));max-height:92dvh;border-radius:24px;transform:translate(-50%,-42%);opacity:0;pointer-events:none}}
+.modal-produto.aberto{transform:translateY(0)}
+@media(min-width:760px){.modal-produto.aberto{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}}
+.modal-foto{position:relative;flex:none}
+.modal-foto img{width:100%;height:clamp(210px,38dvh,320px);object-fit:cover}
+.modal-foto .fechar{position:absolute;top:14px;right:14px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.modal-corpo{flex:1;overflow-y:auto;padding:18px 22px;-webkit-overflow-scrolling:touch}
+.modal-corpo h2{margin:4px 0 8px;font-size:26px;line-height:1.15;overflow-wrap:anywhere}
+.modal-corpo .desc{color:var(--muted);margin:0}
+.modal-corpo .meta{color:var(--muted);font-size:14px;margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.modal-corpo .meta span{border:1px solid var(--linha);border-radius:999px;padding:5px 11px;font-weight:700}
+.modal-rodape{flex:none;display:flex;gap:12px;align-items:center;padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--linha);background:#fff}
+.modal-rodape .btn{flex:1;padding:16px;font-size:16px;border-radius:14px}
+/* Simulação do WhatsApp dentro do drawer */
+.zap-fone{background:#ece5dd;border-radius:20px;overflow:hidden;border:1px solid #d6cbb8}
+.zap-topo{background:var(--zap);color:#fff;padding:13px 16px;display:flex;align-items:center;gap:12px}
+.zap-avatar{flex:none;width:40px;height:40px;border-radius:999px;background:#25d366;color:#063b2e;display:flex;align-items:center;justify-content:center;font-weight:900}
+.zap-topo strong{display:block;line-height:1.2;overflow-wrap:anywhere}
+.zap-topo span{font-size:13px;opacity:.85}
+.zap-corpo{padding:16px 12px 20px;background-image:radial-gradient(rgba(7,94,84,.07) 1px,transparent 1px);background-size:18px 18px}
+.zap-dia{text-align:center;margin-bottom:12px}
+.zap-dia span{background:#fff;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:700;color:var(--muted);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.zap-balao{background:var(--zap-claro);border-radius:12px;border-top-right-radius:2px;padding:13px 14px 8px;margin-left:auto;max-width:94%;box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.zap-balao pre{margin:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.zap-meta{text-align:right;font-size:12px;color:#5b7a68;margin-top:6px}
+.zap-acoes{display:grid;gap:10px;margin-top:16px}
+.zap-acoes .btn,.zap-acoes a.btn{text-align:center;text-decoration:none;padding:15px}
+/* Dock voltar + consultoria */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(23,19,16,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
 .dock-inner{width:min(980px,100%);margin:0 auto;display:flex;gap:10px}
 .dock button,.dock a{flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 12px;border-radius:999px;font-weight:900;text-decoration:none;text-align:center;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dock .voltar{background:transparent;color:#fff7ea;border:1px solid rgba(255,247,234,.5);cursor:pointer}
 .dock .consultoria{background:#f2b705;color:#171310;border:1px solid #f2b705}
-.toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(var(--dock-h) + env(safe-area-inset-bottom,0px) + 84px);z-index:50;background:#111827;color:#fff;border-radius:999px;padding:12px 18px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100vw - 32px);text-align:center}
+.toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(var(--dock-h) + env(safe-area-inset-bottom,0px) + 84px);z-index:90;background:#111827;color:#fff;border-radius:999px;padding:12px 18px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100vw - 32px);text-align:center}
 .toast.visivel{opacity:1;transform:translate(-50%,0)}
-/* Simulação do WhatsApp em tela (sem alert, sem envio real) */
-.zap{display:none;margin-top:14px}
-.zap.visivel{display:block}
-.zap-fone{width:min(460px,100%);margin:0 auto;background:#ece5dd;border-radius:24px;overflow:hidden;border:1px solid #d6cbb8;box-shadow:0 18px 44px rgba(31,41,55,.18)}
-.zap-topo{background:var(--zap);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
-.zap-avatar{flex:none;width:42px;height:42px;border-radius:999px;background:#25d366;color:#063b2e;display:flex;align-items:center;justify-content:center;font-weight:900}
-.zap-topo strong{display:block;line-height:1.2;overflow-wrap:anywhere}
-.zap-topo span{font-size:13px;opacity:.85}
-.zap-corpo{padding:18px 14px 22px;background-image:radial-gradient(rgba(7,94,84,.07) 1px,transparent 1px);background-size:18px 18px}
-.zap-dia{text-align:center;margin-bottom:14px}
-.zap-dia span{background:#fff;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:700;color:var(--muted);box-shadow:0 1px 2px rgba(0,0,0,.12)}
-.zap-balao{background:var(--zap-claro);border-radius:12px;border-top-right-radius:2px;padding:13px 14px 8px;margin-left:auto;max-width:92%;box-shadow:0 1px 2px rgba(0,0,0,.14)}
-.zap-balao pre{margin:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
-.zap-meta{text-align:right;font-size:12px;color:#5b7a68;margin-top:6px}
-.zap-acoes{width:min(460px,100%);margin:16px auto 0;display:grid;gap:10px}
-.zap-acoes .btn,.zap-acoes a.btn{text-align:center;text-decoration:none;padding:15px}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--destaque);outline-offset:2px}
 @media(max-width:560px){
-  .wrap{padding:14px}
-  .checkout{padding:16px}
+  .wrap{padding:0 14px}
+  .card .foto{width:96px;height:96px}
+  .loja-card{padding:16px}
+  .avatar{width:52px;height:52px;font-size:20px}
   .dock button,.dock a{font-size:14px;padding:12px 8px}
-  .cart-bar{padding:12px}
+  .drawer-corpo,.modal-corpo{padding-left:16px;padding-right:16px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.toast{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn,.toast,.drawer,.modal-produto,.veu,.sacola-bar{transition:none}}
 </style>
 </head>
 <body>
-<header class="loja">
-  <div class="wrap">
+<header>
+  <div class="capa">
+    <img src="imagens/capa-loja.webp" alt="Foto ilustrativa do restaurante demonstrativo" fetchpriority="high">
     <span class="badge">Marca fictícia para demonstração</span>
-    <h1 id="loja-nome">Sabor da Praça</h1>
-    <p>Cardápio próprio, sacola e pedido pronto no WhatsApp — do jeito que fica na sua loja. Produtos e preços ilustrativos; nenhum pedido real é enviado nesta demonstração.</p>
+  </div>
+  <div class="loja-card">
+    <div class="loja-topo">
+      <span class="avatar" id="loja-avatar">SP</span>
+      <div>
+        <h1 id="loja-nome">Sabor da Praça</h1>
+        <p class="tag"><span class="aberto">● Aberto agora</span> · Comida brasileira · Cidade demonstrativa</p>
+      </div>
+    </div>
     <div class="chips-info" id="loja-info"></div>
+    <p class="aviso">Cardápio próprio, sacola e pedido pronto no WhatsApp — do jeito que fica na sua loja. Fotos, produtos e preços ilustrativos; nenhum pedido real é enviado nesta demonstração.</p>
   </div>
 </header>
 
@@ -116,72 +173,98 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   </div>
 </div>
 
-<main class="wrap">
-  <h2 class="secao">Cardápio</h2>
-  <p class="sub">Monte a sacola como seu cliente faria.</p>
-  <div id="produtos" class="grid"></div>
+<main class="wrap" id="cardapio"></main>
 
-  <h2 class="secao" id="sacola-titulo">Sua sacola</h2>
-  <p class="sub">Confira os itens, diga como quer receber e monte a mensagem do pedido.</p>
-  <section class="checkout" aria-labelledby="sacola-titulo">
-    <div id="itens-sacola"></div>
-    <div class="totais" id="totais" aria-live="polite"></div>
-    <form class="pedido" id="form-pedido" novalidate>
-      <label>Seu nome
-        <input type="text" id="campo-nome" autocomplete="name" placeholder="Ex.: Maria">
+<button type="button" class="sacola-bar" id="sacola-bar" aria-haspopup="dialog">
+  <span><span class="n" id="sacola-n">0</span> Ver sacola</span>
+  <span id="sacola-total">R$ 0,00</span>
+</button>
+
+<div class="veu" id="veu"></div>
+
+<section class="modal-produto" id="modal-produto" role="dialog" aria-modal="true" aria-labelledby="modal-nome" hidden>
+  <div class="modal-foto">
+    <img id="modal-img" src="" alt="">
+    <button type="button" class="fechar" id="modal-fechar" aria-label="Fechar produto">✕</button>
+  </div>
+  <div class="modal-corpo">
+    <small id="modal-cat" style="color:var(--destaque);font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:12px"></small>
+    <h2 id="modal-nome"></h2>
+    <p class="desc" id="modal-desc"></p>
+    <div class="meta" id="modal-meta"></div>
+    <form class="pedido" style="margin-top:16px">
+      <label>Alguma observação?
+        <input type="text" id="modal-obs" placeholder="Ex.: sem cebola, ponto da carne...">
       </label>
-      <div>
-        <strong>Como quer receber?</strong>
+    </form>
+  </div>
+  <div class="modal-rodape">
+    <span class="stepper">
+      <button type="button" id="modal-menos" aria-label="Diminuir quantidade">−</button>
+      <strong id="modal-qtd">1</strong>
+      <button type="button" id="modal-mais" aria-label="Aumentar quantidade">+</button>
+    </span>
+    <button type="button" class="btn verde" id="modal-adicionar">Adicionar</button>
+  </div>
+</section>
+
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-titulo" hidden>
+  <div class="drawer-topo">
+    <h2 id="drawer-titulo">Sua sacola</h2>
+    <button type="button" class="fechar" id="drawer-fechar" aria-label="Fechar sacola">✕</button>
+  </div>
+  <div class="drawer-corpo" id="drawer-corpo">
+    <div id="passo-sacola">
+      <div id="itens-sacola"></div>
+      <div class="totais" id="totais" aria-live="polite"></div>
+      <p class="passo-titulo">Como quer receber?</p>
+      <form class="pedido" id="form-pedido" novalidate>
         <div class="segmentado" role="radiogroup" aria-label="Entrega ou retirada">
           <label><input type="radio" name="recebimento" value="entrega" checked>Entrega</label>
           <label><input type="radio" name="recebimento" value="retirada">Retirada no local</label>
         </div>
-      </div>
-      <label id="bloco-endereco">Endereço de entrega
-        <input type="text" id="campo-endereco" autocomplete="street-address" placeholder="Rua, número, bairro">
-      </label>
-      <label>Pagamento
-        <select id="campo-pagamento"></select>
-      </label>
-      <label>Observação (opcional)
-        <textarea id="campo-obs" rows="2" placeholder="Ex.: sem cebola, troco para R$ 50..."></textarea>
-      </label>
-      <p class="erro" id="erro-pedido" role="alert"></p>
-      <button type="submit" class="btn verde btn-montar">Montar pedido no WhatsApp</button>
-      <p class="nota">Na loja real, este botão abre o WhatsApp da casa com a mensagem pronta. Aqui, a mensagem aparece simulada na tela, sem enviar nada.</p>
-    </form>
-  </section>
-
-  <section class="zap" id="zap" aria-labelledby="zap-titulo">
-    <h2 class="secao" id="zap-titulo">É assim que o pedido chega</h2>
-    <p class="sub">Mensagem real do pedido que você montou, simulada em tela — nada foi enviado.</p>
-    <div class="zap-fone" role="img" aria-label="Simulação de conversa de WhatsApp com a mensagem do pedido">
-      <div class="zap-topo">
-        <span class="zap-avatar" id="zap-avatar">SP</span>
-        <div><strong id="zap-loja">Sabor da Praça</strong><span>demonstração · nenhum envio real</span></div>
-      </div>
-      <div class="zap-corpo">
-        <div class="zap-dia"><span>HOJE</span></div>
-        <div class="zap-balao">
-          <pre id="zap-mensagem"></pre>
-          <div class="zap-meta"><span id="zap-hora"></span> ✓✓</div>
+        <label>Seu nome
+          <input type="text" id="campo-nome" autocomplete="name" placeholder="Ex.: Maria">
+        </label>
+        <label id="bloco-endereco">Endereço de entrega
+          <input type="text" id="campo-endereco" autocomplete="street-address" placeholder="Rua, número, bairro">
+        </label>
+        <label>Pagamento
+          <select id="campo-pagamento"></select>
+        </label>
+        <label>Observação do pedido (opcional)
+          <textarea id="campo-obs" rows="2" placeholder="Ex.: troco para R$ 50, interfone quebrado..."></textarea>
+        </label>
+        <p class="erro" id="erro-pedido" role="alert"></p>
+      </form>
+    </div>
+    <div id="passo-zap" hidden>
+      <p class="sub" style="margin-top:2px">É assim que o pedido chega no WhatsApp da casa — mensagem real do que você montou, simulada em tela. Nada foi enviado.</p>
+      <div class="zap-fone">
+        <div class="zap-topo">
+          <span class="zap-avatar" id="zap-avatar">SP</span>
+          <div><strong id="zap-loja">Sabor da Praça</strong><span>demonstração · nenhum envio real</span></div>
+        </div>
+        <div class="zap-corpo">
+          <div class="zap-dia"><span>HOJE</span></div>
+          <div class="zap-balao">
+            <pre id="zap-mensagem"></pre>
+            <div class="zap-meta"><span id="zap-hora"></span> ✓✓</div>
+          </div>
         </div>
       </div>
+      <div class="zap-acoes">
+        <a class="btn" href="https://wa.me/5521969636218?text=Oi%2C%20Thiago!%20Testei%20a%20demonstra%C3%A7%C3%A3o%20do%20card%C3%A1pio%20e%20quero%20a%20consultoria%20de%20R%2450%20para%20montar%20o%20canal%20pr%C3%B3prio%20da%20minha%20loja.%20(origem%3A%20demo)" target="_blank" rel="noopener">Quero isso na minha loja — consultoria R$50</a>
+        <button type="button" class="btn claro" id="zap-copiar">Copiar a mensagem do pedido</button>
+        <button type="button" class="btn claro" id="zap-editar">Editar o pedido</button>
+      </div>
     </div>
-    <div class="zap-acoes">
-      <a class="btn" id="zap-consultoria" href="https://wa.me/5521969636218?text=Oi%2C%20Thiago!%20Testei%20a%20demonstra%C3%A7%C3%A3o%20do%20card%C3%A1pio%20e%20quero%20a%20consultoria%20de%20R%2450%20para%20montar%20o%20canal%20pr%C3%B3prio%20da%20minha%20loja.%20(origem%3A%20demo)" target="_blank" rel="noopener">Quero isso na minha loja — consultoria R$50</a>
-      <button type="button" class="btn claro" id="zap-copiar">Copiar a mensagem do pedido</button>
-      <button type="button" class="btn claro" id="zap-editar">Editar o pedido</button>
-    </div>
-  </section>
-
-  <div class="cart-bar" id="cart-bar">
-    <div class="resumo"><strong>Sacola:</strong> <span id="resumo">0 itens • R$ 0,00</span>
-      <div class="small">Demonstração: nenhum pedido real é enviado.</div>
-    </div>
-    <button type="button" class="btn" id="btn-ir-sacola">Montar pedido no WhatsApp</button>
   </div>
-</main>
+  <div class="drawer-rodape" id="drawer-rodape">
+    <button type="button" class="btn verde btn-montar" id="btn-montar">Montar pedido no WhatsApp</button>
+    <p class="nota" style="margin:10px 0 0;text-align:center">Na loja real, este botão abre o WhatsApp da casa com a mensagem pronta.</p>
+  </div>
+</aside>
 
 <nav class="dock" aria-label="Voltar ou pedir a consultoria">
   <div class="dock-inner">
@@ -198,9 +281,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   var D = window.LOJA_DEMO;
   var fmt = function(v){ return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); };
   var esc = function(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); };
-  var sacola = {}; /* id -> quantidade */
+  var sacola = {}; /* id -> {qtd, obs} */
   var categoriaAtiva = "Todas";
-  var toastTimer = null;
+  var modalId = null, modalQtd = 1;
+  var toastTimer = null, ultimoFoco = null;
 
   if (D.tema) {
     var r = document.documentElement.style;
@@ -209,13 +293,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     if (D.tema.fundo) r.setProperty("--fundo", D.tema.fundo);
   }
   document.getElementById("loja-nome").textContent = D.cliente.nome;
+  document.getElementById("loja-avatar").textContent = (D.tema && D.tema.logo_texto) || "SP";
   document.getElementById("zap-loja").textContent = D.cliente.nome;
   document.getElementById("zap-avatar").textContent = (D.tema && D.tema.logo_texto) || "SP";
   document.getElementById("loja-info").innerHTML =
+    "<span>★ 4,9 demonstrativo</span>" +
     "<span>" + esc(D.cliente.horarios) + "</span>" +
-    "<span>Entrega demonstrativa " + fmt(D.operacao.taxa_entrega) + "</span>" +
-    "<span>Pedido mínimo " + fmt(D.operacao.pedido_minimo) + "</span>" +
-    "<span>Tempo estimado " + D.operacao.tempo_estimado_min + " min</span>";
+    "<span>" + D.operacao.tempo_estimado_min + " min</span>" +
+    "<span>Entrega " + fmt(D.operacao.taxa_entrega) + "</span>" +
+    "<span>Mínimo " + fmt(D.operacao.pedido_minimo) + "</span>";
   document.getElementById("campo-pagamento").innerHTML =
     D.operacao.pagamentos.map(function(p){ return "<option>" + esc(p) + "</option>"; }).join("");
 
@@ -228,12 +314,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   }
   function produto(id){ return D.produtos.find(function(p){ return p.id === id; }); }
   function itens(){
-    return Object.keys(sacola).filter(function(id){ return sacola[id] > 0; })
-      .map(function(id){ return { produto: produto(id), qtd: sacola[id] }; });
+    return Object.keys(sacola).filter(function(id){ return sacola[id].qtd > 0; })
+      .map(function(id){ return { produto: produto(id), qtd: sacola[id].qtd, obs: sacola[id].obs }; });
   }
   function subtotal(){ return itens().reduce(function(s,i){ return s + i.produto.preco * i.qtd; }, 0); }
+  function totalItens(){ return itens().reduce(function(s,i){ return s + i.qtd; }, 0); }
   function recebimento(){ return document.querySelector('input[name="recebimento"]:checked').value; }
   function taxa(){ return recebimento() === "entrega" ? D.operacao.taxa_entrega : 0; }
+  function img(p){ return p.imagem || "imagens/capa-loja.webp"; }
 
   function renderCategorias(){
     var cats = ["Todas"].concat(D.categorias);
@@ -241,58 +329,148 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       return '<button type="button" data-categoria="' + esc(c) + '" aria-pressed="' + (c === categoriaAtiva) + '">' + esc(c) + "</button>";
     }).join("");
   }
-  function stepper(id){
-    var q = sacola[id] || 0;
-    if (!q) return '<button type="button" class="btn" data-adicionar="' + id + '">Adicionar</button>';
-    return '<span class="stepper"><button type="button" data-diminuir="' + id + '" aria-label="Diminuir quantidade">−</button>' +
-      "<strong>" + q + '</strong><button type="button" data-adicionar="' + id + '" aria-label="Aumentar quantidade">+</button></span>';
+  function card(p){
+    var q = sacola[p.id] ? sacola[p.id].qtd : 0;
+    return '<button type="button" class="card" data-abrir="' + p.id + '" aria-label="Ver ' + esc(p.nome) + '">' +
+      '<span class="info"><small>' + esc(p.categoria) + (p.destaque ? " · destaque" : "") + "</small>" +
+      "<h3>" + esc(p.nome) + "</h3><p>" + esc(p.descricao) + "</p>" +
+      '<span class="meta">' + esc(p.serve || "") + (p.tempo ? " · " + esc(p.tempo) : "") + "</span>" +
+      '<span class="linha-preco"><span class="price">' + fmt(p.preco) + "</span>" +
+      (q ? '<span class="qtd-badge">' + q + " na sacola</span>" : '<span class="qtd-badge" style="background:var(--fundo);color:var(--primaria);border:1px solid var(--linha)">Adicionar +</span>') +
+      "</span></span>" +
+      '<img class="foto" src="' + esc(img(p)) + '" alt="Foto ilustrativa de ' + esc(p.nome) + '" loading="lazy" width="118" height="118">' +
+      "</button>";
   }
   function renderProdutos(){
     var q = document.getElementById("busca").value.trim().toLowerCase();
-    var lista = D.produtos.filter(function(p){
-      return p.ativo &&
-        (categoriaAtiva === "Todas" || p.categoria === categoriaAtiva) &&
-        (p.nome + " " + p.descricao).toLowerCase().indexOf(q) !== -1;
+    var html = "";
+    D.categorias.forEach(function(cat){
+      if (categoriaAtiva !== "Todas" && categoriaAtiva !== cat) return;
+      var lista = D.produtos.filter(function(p){
+        return p.ativo && p.categoria === cat &&
+          (p.nome + " " + p.descricao).toLowerCase().indexOf(q) !== -1;
+      });
+      if (!lista.length) return;
+      html += '<h2 class="secao">' + esc(cat) + '</h2><p class="sub">Toque num item para ver foto, detalhes e adicionar.</p>' +
+        '<div class="lista">' + lista.map(card).join("") + "</div>";
     });
-    document.getElementById("produtos").innerHTML = lista.length ? lista.map(function(p){
-      return '<article class="card"><small>' + esc(p.categoria) + (p.destaque ? " · destaque" : "") + "</small>" +
-        "<h3>" + esc(p.nome) + "</h3><p>" + esc(p.descricao) + "</p>" +
-        '<div class="linha-preco"><span class="price">' + fmt(p.preco) + "</span>" + stepper(p.id) + "</div></article>";
-    }).join("") : '<p class="vazio">Nenhum item encontrado nessa busca. Tente outra palavra ou categoria.</p>';
+    document.getElementById("cardapio").innerHTML =
+      html || '<p class="vazio" style="margin-top:28px">Nenhum item encontrado nessa busca. Tente outra palavra ou categoria.</p>';
+  }
+  function stepper(id){
+    return '<span class="stepper"><button type="button" data-diminuir="' + id + '" aria-label="Diminuir quantidade">−</button>' +
+      "<strong>" + sacola[id].qtd + '</strong><button type="button" data-aumentar="' + id + '" aria-label="Aumentar quantidade">+</button></span>';
   }
   function renderSacola(){
     var lista = itens();
-    var box = document.getElementById("itens-sacola");
-    box.innerHTML = lista.length ? lista.map(function(i){
-      return '<div class="item-sacola"><div class="nome"><strong>' + esc(i.produto.nome) + "</strong>" +
-        "<span>" + fmt(i.produto.preco) + " cada</span></div>" + stepper(i.produto.id) +
-        "<strong>" + fmt(i.produto.preco * i.qtd) + "</strong></div>";
-    }).join("") : '<p class="vazio">Sua sacola está vazia. Adicione um item do cardápio para montar o pedido.</p>';
+    document.getElementById("itens-sacola").innerHTML = lista.length ? lista.map(function(i){
+      return '<div class="item-sacola"><img src="' + esc(img(i.produto)) + '" alt="" width="56" height="56">' +
+        '<div class="nome"><strong>' + esc(i.produto.nome) + "</strong>" +
+        "<span>" + fmt(i.produto.preco) + " cada</span>" +
+        (i.obs ? '<div class="obs-item">“' + esc(i.obs) + '”</div>' : "") + "</div>" +
+        stepper(i.produto.id) + "<strong>" + fmt(i.produto.preco * i.qtd) + "</strong></div>";
+    }).join("") : '<p class="vazio">Sua sacola está vazia. Feche aqui e toque num item do cardápio.</p>';
     var sub = subtotal(), tx = lista.length ? taxa() : 0;
     document.getElementById("totais").innerHTML =
       "<div><span>Subtotal</span><span>" + fmt(sub) + "</span></div>" +
-      "<div><span>" + (recebimento() === "entrega" ? "Entrega (demonstrativa)" : "Retirada no local") + "</span><span>" + (tx ? fmt(tx) : "grátis") + "</span></div>" +
+      "<div><span>" + (recebimento() === "entrega" ? "Taxa de entrega" : "Retirada no local") + "</span><span>" + (tx ? fmt(tx) : "grátis") + "</span></div>" +
       '<div class="total"><span>Total</span><span>' + fmt(sub + tx) + "</span></div>" +
       (sub > 0 && sub < D.operacao.pedido_minimo
         ? '<p class="nota">Pedido mínimo demonstrativo de ' + fmt(D.operacao.pedido_minimo) + " — faltam " + fmt(D.operacao.pedido_minimo - sub) + " em itens.</p>" : "");
-    var n = lista.reduce(function(s,i){ return s + i.qtd; }, 0);
-    document.getElementById("resumo").textContent =
-      n + (n === 1 ? " item" : " itens") + " • " + fmt(sub);
+    var bar = document.getElementById("sacola-bar");
+    document.getElementById("sacola-n").textContent = totalItens();
+    document.getElementById("sacola-total").textContent = fmt(sub);
+    bar.classList.toggle("visivel", totalItens() > 0);
   }
   function render(){ renderCategorias(); renderProdutos(); renderSacola(); }
 
+  /* Modal do produto */
+  var modal = document.getElementById("modal-produto");
+  var drawer = document.getElementById("drawer");
+  var veu = document.getElementById("veu");
+  function atualizarModal(){
+    var p = produto(modalId);
+    document.getElementById("modal-qtd").textContent = modalQtd;
+    document.getElementById("modal-adicionar").textContent =
+      "Adicionar · " + fmt(p.preco * modalQtd);
+  }
+  function abrirModal(id){
+    var p = produto(id);
+    modalId = id;
+    modalQtd = sacola[id] ? sacola[id].qtd : 1;
+    document.getElementById("modal-img").src = img(p);
+    document.getElementById("modal-img").alt = "Foto ilustrativa de " + p.nome;
+    document.getElementById("modal-cat").textContent = p.categoria + (p.destaque ? " · destaque" : "");
+    document.getElementById("modal-nome").textContent = p.nome;
+    document.getElementById("modal-desc").textContent = p.descricao;
+    document.getElementById("modal-meta").innerHTML =
+      "<span>" + fmt(p.preco) + "</span>" +
+      (p.serve ? "<span>Serve: " + esc(p.serve) + "</span>" : "") +
+      (p.tempo ? "<span>" + esc(p.tempo) + "</span>" : "");
+    document.getElementById("modal-obs").value = sacola[id] ? (sacola[id].obs || "") : "";
+    atualizarModal();
+    ultimoFoco = document.activeElement;
+    modal.hidden = false;
+    requestAnimationFrame(function(){ modal.classList.add("aberto"); veu.classList.add("visivel"); });
+    document.body.classList.add("travado");
+    document.getElementById("modal-fechar").focus();
+  }
+  function fecharModal(){
+    modal.classList.remove("aberto");
+    if (!drawer.classList.contains("aberto")) { veu.classList.remove("visivel"); document.body.classList.remove("travado"); }
+    setTimeout(function(){ modal.hidden = true; }, 320);
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+  document.getElementById("modal-fechar").addEventListener("click", fecharModal);
+  document.getElementById("modal-mais").addEventListener("click", function(){ modalQtd++; atualizarModal(); });
+  document.getElementById("modal-menos").addEventListener("click", function(){ modalQtd = Math.max(1, modalQtd - 1); atualizarModal(); });
+  document.getElementById("modal-adicionar").addEventListener("click", function(){
+    sacola[modalId] = { qtd: modalQtd, obs: document.getElementById("modal-obs").value.trim() };
+    render();
+    fecharModal();
+    toast(produto(modalId).nome + " na sacola.");
+  });
+
+  /* Drawer da sacola */
+  function abrirDrawer(){
+    document.getElementById("passo-sacola").hidden = false;
+    document.getElementById("passo-zap").hidden = true;
+    document.getElementById("drawer-rodape").hidden = false;
+    document.getElementById("drawer-titulo").textContent = "Sua sacola";
+    ultimoFoco = document.activeElement;
+    drawer.hidden = false;
+    requestAnimationFrame(function(){ drawer.classList.add("aberto"); veu.classList.add("visivel"); });
+    document.body.classList.add("travado");
+    document.getElementById("drawer-fechar").focus();
+  }
+  function fecharDrawer(){
+    drawer.classList.remove("aberto");
+    if (!modal.classList.contains("aberto")) { veu.classList.remove("visivel"); document.body.classList.remove("travado"); }
+    setTimeout(function(){ drawer.hidden = true; }, 320);
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+  document.getElementById("sacola-bar").addEventListener("click", abrirDrawer);
+  document.getElementById("drawer-fechar").addEventListener("click", fecharDrawer);
+  veu.addEventListener("click", function(){
+    if (modal.classList.contains("aberto")) fecharModal();
+    if (drawer.classList.contains("aberto")) fecharDrawer();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Escape") return;
+    if (modal.classList.contains("aberto")) fecharModal();
+    else if (drawer.classList.contains("aberto")) fecharDrawer();
+  });
+
   document.addEventListener("click", function(e){
-    var add = e.target.closest("[data-adicionar]");
+    var abrir = e.target.closest("[data-abrir]");
+    var aum = e.target.closest("[data-aumentar]");
     var dim = e.target.closest("[data-diminuir]");
     var cat = e.target.closest("[data-categoria]");
-    if (add) {
-      sacola[add.getAttribute("data-adicionar")] = (sacola[add.getAttribute("data-adicionar")] || 0) + 1;
-      render();
-      toast(produto(add.getAttribute("data-adicionar")).nome + " na sacola.");
-    }
+    if (abrir) abrirModal(abrir.getAttribute("data-abrir"));
+    if (aum) { sacola[aum.getAttribute("data-aumentar")].qtd++; render(); }
     if (dim) {
       var id = dim.getAttribute("data-diminuir");
-      sacola[id] = Math.max(0, (sacola[id] || 0) - 1);
+      sacola[id].qtd = Math.max(0, sacola[id].qtd - 1);
       render();
     }
     if (cat) { categoriaAtiva = cat.getAttribute("data-categoria"); render(); }
@@ -311,12 +489,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     box.classList.toggle("visivel", !!msg);
     if (msg) box.scrollIntoView({behavior:"smooth", block:"center"});
   }
-  document.getElementById("btn-ir-sacola").addEventListener("click", function(){
-    if (!itens().length) { toast("Adicione um item do cardápio primeiro."); return; }
-    document.getElementById("sacola-titulo").scrollIntoView({behavior:"smooth"});
-    setTimeout(function(){ document.getElementById("campo-nome").focus({preventScroll:true}); }, 450);
-  });
-
   function montarMensagem(){
     var nome = document.getElementById("campo-nome").value.trim();
     var endereco = document.getElementById("campo-endereco").value.trim();
@@ -325,6 +497,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     var linhas = ["Olá, " + D.cliente.nome + "! Quero fazer um pedido:", ""];
     itens().forEach(function(i){
       linhas.push("• " + i.qtd + "x " + i.produto.nome + " — " + fmt(i.produto.preco * i.qtd));
+      if (i.obs) linhas.push("   Obs.: " + i.obs);
     });
     linhas.push("", "Subtotal: " + fmt(subtotal()));
     linhas.push(recebimento() === "entrega" ? "Entrega: " + fmt(taxa()) : "Retirada no local: grátis");
@@ -336,10 +509,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     linhas.push("", "Pedido montado pelo cardápio próprio (demonstração Loja Própria Online).");
     return linhas.join("\n");
   }
-
-  document.getElementById("form-pedido").addEventListener("submit", function(e){
-    e.preventDefault();
-    if (!itens().length) { erro("Sua sacola está vazia — adicione um item do cardápio para montar o pedido."); return; }
+  document.getElementById("btn-montar").addEventListener("click", function(){
+    if (!itens().length) { erro("Sua sacola está vazia — feche e toque num item do cardápio."); return; }
     if (subtotal() < D.operacao.pedido_minimo) {
       erro("Pedido mínimo demonstrativo de " + fmt(D.operacao.pedido_minimo) + " em itens. Faltam " + fmt(D.operacao.pedido_minimo - subtotal()) + ".");
       return;
@@ -358,12 +529,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     document.getElementById("zap-mensagem").textContent = montarMensagem();
     document.getElementById("zap-hora").textContent =
       new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
-    var zap = document.getElementById("zap");
-    zap.classList.add("visivel");
-    zap.scrollIntoView({behavior:"smooth"});
-    toast("Pedido montado! Veja a mensagem simulada abaixo.");
+    document.getElementById("passo-sacola").hidden = true;
+    document.getElementById("passo-zap").hidden = false;
+    document.getElementById("drawer-rodape").hidden = true;
+    document.getElementById("drawer-titulo").textContent = "Pedido montado";
+    document.getElementById("drawer-corpo").scrollTop = 0;
+    toast("Mensagem do pedido montada.");
   });
-
   document.getElementById("zap-copiar").addEventListener("click", function(){
     var texto = document.getElementById("zap-mensagem").textContent;
     function ok(){ toast("Mensagem copiada."); }
@@ -373,11 +545,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     } else falhou();
   });
   document.getElementById("zap-editar").addEventListener("click", function(){
-    document.getElementById("sacola-titulo").scrollIntoView({behavior:"smooth"});
+    document.getElementById("passo-zap").hidden = true;
+    document.getElementById("passo-sacola").hidden = false;
+    document.getElementById("drawer-rodape").hidden = false;
+    document.getElementById("drawer-titulo").textContent = "Sua sacola";
+    document.getElementById("drawer-corpo").scrollTop = 0;
   });
 
-  /* Voltar: dentro do overlay da landing (ou do painel) pede o fechamento à página
-     que abriu; aberta direto, volta para a landing na seção da demonstração. */
+  /* Voltar: dentro do overlay da landing pede o fechamento à página que abriu;
+     aberta direto, volta para a landing na seção da demonstração. */
   document.getElementById("btn-voltar").addEventListener("click", function(){
     if (window.parent !== window) {
       window.parent.postMessage({type:"loja-propria:fechar-demo"}, "*");
