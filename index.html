@@ -259,10 +259,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   <a class="cta" data-cta="fotos" href="https://wa.me/5521969636218?text=Oi%2C%20Thiago!%20Quero%20o%20pacote%20de%2010%20imagens%20profissionais%20a%20partir%20das%20fotos%20da%20minha%20loja.">Quero o pacote de imagens</a>
   </div>
 
-  <div class="snap-block reveal"><h2>Faça a conta com o seu número</h2>
-  <p class="sub">Quanto desse custo invisível está ficando na mesa? Some os pedidos do marketplace, seu ticket e a comissão do seu contrato. Não é promessa de economia nem de que todo pedido migra: é enxergar, em reais por mês e por ano, o que hoje passa despercebido.</p>
+  <div class="snap-block reveal" id="calculadora"><h2>Faça a conta com o seu número</h2>
+  <p class="sub">Quanto desse custo invisível está ficando na mesa? Coloque seus pedidos no iFood, o valor médio do pedido e a comissão do seu contrato. Não é promessa de economia nem de que todo pedido migra: é enxergar, em reais por mês e por ano, o que hoje passa despercebido.</p>
   <div class="calc">
-    <label>Pedidos/mês no marketplace<input id="calcPedidos" type="number" min="0" value="300" inputmode="numeric"></label>
+    <label>Pedidos/mês no iFood<input id="calcPedidos" type="number" min="0" value="300" inputmode="numeric"></label>
     <label>Ticket médio (R$)<input id="calcTicket" type="number" min="0" step="0.01" value="60" inputmode="decimal"></label>
     <label>Comissão do seu contrato (%)<input id="calcPct" type="number" min="0" max="100" step="0.1" value="23" inputmode="decimal"></label>
   </div>
@@ -436,7 +436,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
     document.getElementById('calcAno').textContent=fmt(mes*12);
     var porPedido=t*pct;
     document.getElementById('calcDiretos').textContent=porPedido>0
-      ? 'Se '+Math.ceil(197/porPedido)+' pedidos por mês vierem direto pelo seu canal em vez do marketplace, a comissão que deixaria de ficar na mesa nesses pedidos cobre os R$197 do acompanhamento.'
+      ? 'Se '+Math.ceil(197/porPedido)+' pedidos por mês vierem direto pelo seu canal em vez do iFood, a comissão que deixaria de ficar na mesa nesses pedidos cobre os R$197 do acompanhamento.'
       : 'Informe ticket e comissão para ver quantos pedidos diretos cobrem os R$197.';
   }
   ['calcPedidos','calcTicket','calcPct'].forEach(function(id){

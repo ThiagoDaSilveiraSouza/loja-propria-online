@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora da comissão — Loja Própria Online</title>
+<meta name="description" content="Faça a conta com os seus números: quanto a comissão do iFood pesa por mês e quantos pedidos diretos cobrem o acompanhamento.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#171310;color:#FFF7EA}
+main{max-width:640px;margin:0 auto;padding:28px 18px 56px}h1{font-size:clamp(26px,6vw,38px);line-height:1.1;margin:8px 0}
+.sub{color:#D8C7B0;line-height:1.6}.card{background:#241E19;border:1px solid #3A3028;border-radius:20px;padding:20px;margin-top:18px}
+label{display:block;font-weight:650;margin:14px 0 6px}input{width:100%;padding:14px;border-radius:13px;border:1px solid #3A3028;background:#171310;color:#FFF7EA;font-size:17px}
+.out{font-size:18px;line-height:1.6}.out strong{color:#F2B705}.note{color:#D8C7B0;font-size:14px;line-height:1.6}
+a.cta{display:block;text-align:center;background:#F2B705;color:#171310;font-weight:800;text-decoration:none;padding:16px;border-radius:14px;margin-top:18px}
+a{color:#FFE8B3}
+</style></head><body><main>
+<p class="sub">Loja Própria Online</p>
+<h1>Quanto a comissão pesa no seu mês?</h1>
+<p class="sub">Coloque <strong>os seus números</strong>. Sem eles, qualquer valor seria chute — por isso a conta só usa o que você informar aqui.</p>
+<section class="card" aria-label="Calculadora da comissão">
+<label>Pedidos por mês no iFood<input id="pedidos" type="number" min="0" inputmode="numeric" placeholder="Ex.: 300"></label>
+<label>Valor médio do pedido (R$)<input id="ticket" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ex.: 60"></label>
+<label>Comissão do seu contrato (%)<input id="pct" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="Ex.: 23"></label>
+<p class="out" aria-live="polite">Comissão estimada: <strong id="mes">—</strong>/mês · <strong id="ano">—</strong>/ano</p>
+<p class="note" id="diretos">Preencha os três campos para ver quantos pedidos diretos por mês cobririam os R$197 do acompanhamento.</p>
+<p class="note">Conta ilustrativa com os valores informados. Não é promessa de economia nem de que todo pedido migra: o iFood traz cliente novo; a conta é sobre o cliente fiel que já conhece você e volta pagando comissão de novo. Taxas reais variam por contrato, entrega e promoções.</p>
+<a class="cta" id="cta" href="https://wa.me/5521969636218?text=Oi%2C%20Thiago!%20Fiz%20a%20conta%20da%20comiss%C3%A3o%20e%20quero%20entender%20o%20canal%20pr%C3%B3prio.">Quero fazer essa conta com o Thiago</a>
+<p class="note">Prefere ver a página completa? <a href="./">Loja Própria Online</a> · <a href="./#calculadora">esta calculadora na página</a></p>
+</section></main>
+<script>
+(function(){
+ var q=new URLSearchParams(location.search);
+ ["pedidos","ticket","pct"].forEach(function(id){ if(q.get(id)) document.getElementById(id).value=q.get(id); });
+ var fmt=function(v){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});};
+ function calc(){
+  var p=parseFloat(document.getElementById("pedidos").value)||0,
+      t=parseFloat(document.getElementById("ticket").value)||0,
+      pct=(parseFloat(document.getElementById("pct").value)||0)/100, mes=p*t*pct, por=t*pct;
+  document.getElementById("mes").textContent=mes?fmt(mes):"—";
+  document.getElementById("ano").textContent=mes?fmt(mes*12):"—";
+  document.getElementById("diretos").textContent=por>0
+   ? "Se "+Math.ceil(197/por)+" pedidos por mês vierem direto pelo seu canal em vez do iFood, a comissão que deixaria de sair nesses pedidos cobre os R$197 do acompanhamento. O resto é ganho de margem ao longo do tempo, conforme o cliente fiel migra."
+   : "Preencha os três campos para ver quantos pedidos diretos por mês cobririam os R$197 do acompanhamento.";
+ }
+ ["pedidos","ticket","pct"].forEach(function(id){document.getElementById(id).addEventListener("input",calc);});
+ calc();
+})();
+</script></body></html>
